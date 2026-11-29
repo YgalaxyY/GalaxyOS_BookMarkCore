@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101215"><meta name="description" content="Личная студия ресурсов: инструменты, промпты, обучение и мастерская ИИ-агентов. Поиск по всей коллекции."><title>Bookmarkcore — студия ресурсов</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="studio.css"></head>
-<body><a class="skip-link" href="#search">Перейти к поиску</a>
-<aside class="sidebar" id="navigation"><a class="brand" href="./"><span class="brand-mark">B<span>•</span></span><span>bookmarkcore<small>ЛИЧНАЯ СТУДИЯ РЕСУРСОВ</small></span></a><p class="nav-label">КОЛЛЕКЦИЯ</p><nav aria-label="Категории"><button type="button" class="nav-category active" data-category="all"><span>Все ресурсы</span><small data-count="all"></small></button><button type="button" class="nav-category" id="favorites-nav"><span>Избранное</span><small id="favorites-count">0</small></button><button type="button" class="nav-category" data-category="ai"><span>ИИ и модели</span><small data-count="ai"></small></button><button type="button" class="nav-category" data-category="prompts"><span>Промпты</span><small data-count="prompts"></small></button><button type="button" class="nav-category" data-category="study"><span>Обучение</span><small data-count="study"></small></button><button type="button" class="nav-category" data-category="prog"><span>Программирование</span><small data-count="prog"></small></button><button type="button" class="nav-category" data-category="dev"><span>Мастерская агентов</span><small data-count="dev"></small></button><button type="button" class="nav-category" data-category="apk"><span>Мобильные приложения</span><small data-count="apk"></small></button><button type="button" class="nav-category" data-category="sys"><span>Система и утилиты</span><small data-count="sys"></small></button><button type="button" class="nav-category" data-category="osint"><span>Поиск и безопасность</span><small data-count="osint"></small></button><button type="button" class="nav-category" data-category="ideas"><span>Идеи</span><small data-count="ideas"></small></button><button type="button" class="nav-category" data-category="fun"><span>Вдохновение и отдых</span><small data-count="fun"></small></button><button type="button" class="nav-category" data-category="shop"><span>Список желаний</span><small data-count="shop"></small></button></nav><div class="sidebar-note"><span class="status-dot"></span>Собрано с любопытством<p>Находки, которые превращаются в рабочие инструменты.</p><a href="research.html">Карта лаборатории ↗</a></div></aside>
-<main id="main"><header class="topbar"><button id="menu-toggle" class="icon-button mobile-only" aria-label="Открыть категории" aria-controls="navigation" aria-expanded="false">☰</button><span class="breadcrumb">СТУДИЯ <span>/</span> КОЛЛЕКЦИЯ</span><span class="local-note">Избранное хранится в этом браузере</span></header>
-<div class="page-content"><header class="hero"><div><p class="eyebrow">МЕСТО ДЛЯ ХОРОШИХ НАХОДОК</p><h1>Меньше искать.<br><em>Больше создавать.</em></h1><p class="hero-description">Инструменты, знания и идеи для следующего проекта.<br>Найди нужное — и переходи к делу.</p></div><div class="collection-note"><span class="note-number" id="resourceCount">207</span><span>ресурсов в твоей орбите</span><div class="note-line"></div><p>От первого промпта<br>до собственной системы агентов.</p><a href="research.html">Открыть карту знаний <span>↗</span></a></div></header>
-<div class="search-panel" role="search"><div class="search-field"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">Поиск по ресурсам, адресам и промптам</label><input id="search" type="search" placeholder="Что хочешь сделать? Например, память агента" autocomplete="off" spellcheck="false" aria-describedby="search-help"><button id="clear-search" type="button" aria-label="Очистить поиск" hidden>×</button><kbd>Ctrl K</kbd></div><p id="search-help">Название, описание, домен или текст промпта · несколько слов · «точная фраза» · -исключение</p><div class="quick-topics" aria-label="Быстрые запросы"><button type="button" data-query="агент">Агенты</button><button type="button" data-query="интерфейс">Интерфейсы</button><button type="button" data-query="обучение">Обучение</button><button type="button" data-query="память">Память</button><button type="button" data-query="python">Python</button><button type="button" data-query="github.com">GitHub</button></div></div>
-<div class="filter-toolbar"><div class="filter-fields"><label>Раздел<select id="category-filter"><option value="all">Все разделы</option><option value="ai">ИИ и модели</option><option value="prompts">Промпты</option><option value="study">Обучение</option><option value="prog">Программирование</option><option value="dev">Мастерская агентов</option><option value="apk">Мобильные приложения</option><option value="sys">Система и утилиты</option><option value="osint">Поиск и безопасность</option><option value="ideas">Идеи</option><option value="fun">Вдохновение и отдых</option><option value="shop">Список желаний</option></select></label><label>Формат<select id="type-filter"><option value="all">Все форматы</option><option value="repository">Репозитории</option><option value="prompt">Промпты</option><option value="video">Видео</option><option value="article">Статьи и документы</option><option value="service">Сервисы и сайты</option><option value="note">Заметки без адреса</option></select></label><label>Источник<select id="source-filter"><option value="all">Все источники</option></select></label><label>Порядок<select id="sort-filter"><option value="relevance">По соответствию</option><option value="catalog">Как в коллекции</option><option value="az">По названию А—Я</option></select></label></div><div class="view-actions"><button id="favorites-toggle" type="button" aria-pressed="false">♡ Избранное</button><button id="density-toggle" type="button" aria-pressed="false" aria-label="Компактные карточки">☷ Компактно</button></div></div>
-<div class="results-bar"><p id="result-count" role="status" aria-live="polite"></p><button id="reset-filters" type="button">Сбросить фильтры</button></div><div id="active-filters"></div>
-<div id="empty-state" hidden><span>⌕</span><h2>Пока ничего не нашлось</h2><p>Попробуй короче, на другом языке или без одного из фильтров.</p><div id="suggestions"></div><button type="button" id="empty-reset">Показать всю коллекцию</button></div>
-<div id="catalog"><section id="ai" class="catalog-section" aria-labelledby="heading-ai"><div class="section-heading"><div><h2 id="heading-ai">ИИ и модели</h2><p>Генерация, исследования и помощники</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1016"><meta name="description" content="Карта полезных ресурсов по задачам: выбери цель, пройди маршрут и найди подходящий инструмент."><title>Bookmarkcore — от задачи к решению</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="navigator.css"></head>
+<body data-page="map"><a class="skip-link" href="#task-map">Перейти к карте задач</a>
+<header class="site-header"><a class="brand" href="./" aria-label="Bookmarkcore — главная"><span class="brand-symbol" aria-hidden="true">b<span>°</span></span><span>bookmarkcore<small>КОЛЛЕКЦИЯ С НАПРАВЛЕНИЕМ</small></span></a><nav class="main-nav" aria-label="Главная навигация"><a href="./" aria-current="page">Карта задач</a><a href="catalog.html">Каталог <span><span data-resource-count>229</span></span></a><a href="archive.html">Архив</a></nav><a class="saved-link" href="catalog.html?saved=1"><span aria-hidden="true">♡</span><span>Избранное</span></a></header>
+<main class="site-main"><section class="intro"><div><p class="eyebrow"><span class="tiny-orbit" aria-hidden="true"></span> ТВОИ НАХОДКИ. ПОНЯТНЫЙ СЛЕДУЮЩИЙ ШАГ.</p><h1>У каждой задачи<br>есть свой <em>маршрут.</em></h1><p class="intro-description">Выбери, что хочешь сделать. Здесь собраны подходящие<br class="desktop-break"> инструменты, порядок действий и условия их применения.</p></div><div class="intro-note"><span class="note-spark" aria-hidden="true">✳</span><p>Хорошая коллекция помогает<br><strong>перейти от идеи к делу.</strong></p><div><span><strong><span data-resource-count>229</span></strong> ресурсов</span><span><strong>8</strong> направлений</span></div></div></section>
+<section class="workspace" aria-labelledby="map-heading"><div class="workspace-heading"><div><p class="eyebrow">НАЧНИ С ЦЕЛИ</p><h2 id="map-heading">Что будем делать?</h2></div><label class="task-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4 4"></path></svg><span class="sr-only">Найти направление по задаче</span><input id="task-search" type="search" placeholder="Например, сайт или обучение" autocomplete="off"><kbd>/</kbd></label></div>
+<div class="map-layout"><div class="map-column"><div class="map-board"><svg class="map-connections" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true"><path d="M300 240Q100 240 100 80" data-line="website"></path><path d="M300 240V80" data-line="code"></path><path d="M300 240Q500 240 500 80" data-line="research"></path><path d="M300 240H100" data-line="study"></path><path d="M300 240H500" data-line="documents"></path><path d="M300 240Q100 240 100 400" data-line="media"></path><path d="M300 240V400" data-line="productivity"></path><path d="M300 240Q500 240 500 400" data-line="computer"></path></svg><div id="task-map" class="task-map" role="group" aria-label="Выбери задачу"><div class="map-hub"><span aria-hidden="true">✳</span><strong>Твоя следующая идея</strong><small>8 способов начать</small></div><p class="loading-message">Загружаю карту задач…</p></div></div><p class="map-caption"><span aria-hidden="true">◉</span> Выбери направление, чтобы увидеть маршрут и подходящие ресурсы.</p><p id="task-search-status" class="search-status" role="status" aria-live="polite"></p></div>
+<aside class="route-panel" id="route-panel" aria-labelledby="route-title"><div class="route-panel-top"><p class="eyebrow">ТВОЙ МАРШРУТ</p><span id="route-step-count" class="soft-tag">4 шага</span></div><h2 id="route-title">От идеи к результату</h2><p id="route-summary" class="route-summary">Выбери направление на карте.</p><div class="route-use"><span>КОГДА ВЫБРАТЬ</span><p id="route-when"></p></div><ol class="route-steps" id="route-steps"></ol><div class="route-result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path><circle cx="12" cy="12" r="10"></circle></svg><p><span>ЧТО ПОЛУЧИТСЯ</span><strong id="route-result"></strong></p></div><a href="#step-detail" class="button button-primary" id="route-start">Начать с первого шага</a></aside></div></section>
+<section class="step-section" id="step-detail" aria-labelledby="step-title" tabindex="-1"><div class="section-topline"><p class="eyebrow" id="step-label">ИНСТРУМЕНТЫ ПОД ЗАДАЧУ</p><a id="route-catalog" href="catalog.html">Все ресурсы направления</a></div><div class="step-header"><div><h2 id="step-title">Подходящий инструмент в нужный момент</h2><p id="step-action"></p></div><div class="step-check"><span>ПРОВЕРКА РЕЗУЛЬТАТА</span><p id="step-check"></p></div></div><div class="recommendation-grid" id="step-resources"></div><div class="route-caveat" id="route-caveat"></div></section>
+<section class="collection-paths" aria-label="Другие способы найти ресурс"><a href="catalog.html" class="collection-path"><span class="path-icon" aria-hidden="true">▦</span><div><h2>Вся коллекция</h2><p><span data-resource-count>229</span> ресурсов, поиск по текстам, фильтры и избранное.</p></div><span class="path-label">Открыть каталог</span></a><a href="archive.html" class="collection-path"><span class="path-icon" aria-hidden="true">◷</span><div><h2>Ничего не потеряно</h2><p>Исторические, неполные и требующие проверки материалы — с пояснениями.</p></div><span class="path-label">Посмотреть архив</span></a></section>
+<footer class="site-footer"><span>bookmarkcore <span class="footer-dot">·</span> собранное становится полезным</span><span>Маршруты по материалам коллекции · ноябрь 2026</span></footer></main>
+<noscript><p class="noscript-note">Для интерактивной карты и поиска включи JavaScript в браузере.</p></noscript><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<template id="resource-source"><section id="ai" data-category="ai">
+<div data-bmc-id="BMC-0001"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -31,7 +34,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0002"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -55,7 +58,7 @@
                         </div>
                     </div>
                 <div class="related-links"><a href="https://venice.ai/" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0003"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -78,7 +81,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0004"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -102,7 +105,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0005"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -125,7 +128,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0006"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -148,7 +151,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0007"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -172,7 +175,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0008"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -196,7 +199,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0009"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -221,7 +224,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0010"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -245,7 +248,7 @@
                         </div>
                     </div>
                 <div class="related-links"><a href="https://www.genspark.ai/" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0011"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -269,7 +272,7 @@
                         </div>
                     </div>
                 <div class="related-links"><a href="https://logically.app/" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0012"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -292,7 +295,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0013"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -316,7 +319,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0014"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -340,7 +343,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0015"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -364,7 +367,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0016"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -387,7 +390,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0017"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -411,7 +414,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0018"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -435,7 +438,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0019"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -459,7 +462,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0020"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -483,7 +486,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0021"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -509,7 +512,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0022"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -534,7 +537,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0023"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -560,7 +563,7 @@
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/pinokiocomputer/pinokio" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0024"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -587,7 +590,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0025"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -614,7 +617,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0026"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -638,7 +641,7 @@
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0027"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -663,7 +666,7 @@
                         </div>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0028" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
             <div class="flex-1">
@@ -676,7 +679,7 @@
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0029" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
             <div class="flex-1">
@@ -689,7 +692,7 @@
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0030" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
             <div class="flex-1">
@@ -702,7 +705,7 @@
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0031" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
             <div class="flex-1">
@@ -715,7 +718,7 @@
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0032" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
             <div class="flex-1">
@@ -728,9 +731,11 @@
             </div>
         </div>
     <div class="related-links"><a href="https://huggingface.co/collections/black-forest-labs/flux-3-image-klein" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
+<div class="glass-card" data-bmc-id="BMC-0209"><h3>Публикация о пробном доступе к моделям Google — продукт не установлен</h3><p>Конкретный продукт в исходной публикации не установлен: его ссылка не сохранилась. Workspace — только связанная справка, не восстановленный адрес исходного предложения. Доступ к сервису не является методом повышения качества ответа.</p></div>
 <!-- INSERT_AI_HERE -->
-</div></section>
-<section id="prompts" class="catalog-section" aria-labelledby="heading-prompts"><div class="section-heading"><div><h2 id="heading-prompts">Промпты</h2><p>Готовые запросы и способы думать вместе с ИИ</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="prompts" data-category="prompts">
+<div data-bmc-id="BMC-0033"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -760,7 +765,7 @@
                             AI</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0034"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -788,7 +793,7 @@
                             логики и давать более объективные ответы</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0035"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -817,7 +822,7 @@
                             стиле</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0036"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -853,7 +858,7 @@
                             честных советов и анализа</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0037"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -919,7 +924,7 @@
                         </p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0038"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -946,7 +951,7 @@
                             нейронки</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0039"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -997,7 +1002,7 @@
                             ответов</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0040"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1063,7 +1068,7 @@
                         </p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0041"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1110,7 +1115,7 @@
                         <p class="text-gray-500 text-xs mt-3 italic">Промт для обхода антиплагиата и детекторов ИИ</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0042"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1195,7 +1200,7 @@
                             просто решать бытовые ситуации с близкими и второй половинкой.</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0043"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1282,7 +1287,7 @@
                             искажений в принятии решений</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0044"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1384,7 +1389,7 @@
                         </p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0045"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1460,7 +1465,7 @@
                         <p class="text-gray-500 text-xs mt-3 italic">IQ > 180 ?</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0046"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1563,7 +1568,7 @@
                         <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0047"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1595,7 +1600,7 @@
                             углов&quot;. Имитирует роль опытного психиатра.</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0048"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1627,7 +1632,7 @@
                         </p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0049"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1659,7 +1664,7 @@
                             основе времени, затрат и долгосрочной выгоды.</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0050"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1695,7 +1700,7 @@
                         <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0051"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1738,7 +1743,7 @@
                             признаваться в незнании и указывать источники своих утверждений.</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0052"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1782,7 +1787,7 @@
                             Gemini от Google, чтобы она думала масштабнее, глубже и давала точные ответы.</p>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0053"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                         <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1834,7 +1839,7 @@
                         <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0054" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1854,7 +1859,7 @@
                 <p class="text-gray-500 text-xs mt-3 italic">Метод решения задач с помощью нескольких экспертов, которые обсуждают и спорят, чтобы найти лучшее решение.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0055" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1874,7 +1879,7 @@
                 <p class="text-gray-500 text-xs mt-3 italic">Создание фотопортретов в стиле luxury fashion и современного вальентайн-эстетики.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0056" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1903,7 +1908,7 @@ Studio fashion editorial portrait, white travel fashion woman interacting with a
                 <p class="text-gray-500 text-xs mt-3 italic">Подробные описания сцен для создания изображений женщин в лифте с шариками и в студии с огромным розовым сердцем. Идеально подходит для празднования 8 марта.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0057" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1923,7 +1928,7 @@ Studio fashion editorial portrait, white travel fashion woman interacting with a
                 <p class="text-gray-500 text-xs mt-3 italic">Промт для создания технической инфографики продукта с полным описанием, включая фотореалистичное изображение, аннотации, разрез, размеры, материалы и функции элементов.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0058" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1961,7 +1966,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">A detailed request to create an AI-powered prompt rewriter that refines and enhances prompts for ChatGPT, ensuring more accurate and comprehensive responses.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0059" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -1981,7 +1986,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промт, который помогает структурировать и развить любую идею, оформив её в концепцию с пошаговым планом реализации.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0060" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2019,7 +2024,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0061" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2039,7 +2044,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0062" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2118,7 +2123,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0063" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2239,7 +2244,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0064" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2269,7 +2274,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
-<div class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
+<div data-bmc-id="BMC-0065" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
             </div>
@@ -2317,9 +2322,13 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 <p class="text-gray-500 text-xs mt-3 italic">Промпт из сохранённого сообщения Telegram.</p>
             </div>
         </div>
+<div class="glass-card" data-bmc-id="BMC-0212"><h3>Шесть шаблонов для контента социальных сетей</h3><p>Идеи, короткий пост, переработка материала, вопросы аудитории, хэштеги и ответ на комментарий. Полезны как отдельные шаблоны с заданной аудиторией.</p></div>
+<div class="glass-card" data-bmc-id="BMC-0223"><h3>Absolute Mode</h3><p>Краткость и отсутствие лишних эмоций могут быть стилем ответа. Запрет вопросов и безусловная резкость мешают задачам с неизвестными данными.</p></div>
+<div class="glass-card" data-bmc-id="BMC-0227"><h3>Три вопроса об архитектуре решения</h3><p>Полезный шаблон передачи решения: какая проблема, почему эта архитектура, какие компромиссы. Для простой правки отдельный отчёт не нужен.</p></div>
 <!-- INSERT_PROMPTS_HERE -->
-</div></section>
-<section id="study" class="catalog-section" aria-labelledby="heading-study"><div class="section-heading"><div><h2 id="heading-study">Обучение</h2><p>Курсы, статьи и практика</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="study" data-category="study">
+<div data-bmc-id="BMC-0066"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2343,7 +2352,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://openai.com/academy/chatgpt-for-work/" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0067"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2365,7 +2374,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0068"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2387,7 +2396,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0069"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2410,7 +2419,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0070"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2433,7 +2442,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0071"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2457,7 +2466,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0072"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2480,7 +2489,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0073"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2503,7 +2512,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0074"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2526,7 +2535,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0075"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2549,7 +2558,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0076"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2573,7 +2582,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0077"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2596,7 +2605,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0078"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2619,7 +2628,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0079"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2642,7 +2651,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0080"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2665,7 +2674,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0081"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2689,7 +2698,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0082"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2709,7 +2718,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <details class="recovered-booklist"><summary>Сохранённый список книг</summary><p>Илон Маск поделился 9 полезными книгами, которые должны прочитать все — они помогут оставаться на плаву в мире ИИ и стать настоящим лидером.<br><br>Никакого обучающего материала, только полезное чтиво:<br><br>— «Как контролировать искусственный интеллект», Рассел Стюарт;<br>— «От нуля к единице. Как создать стартап, который изменит будущее», Питер Тиль и Блейк Мастерс;<br>— «Торговцы сомнениями»,  Наоми Орескес и Эрик М. Конвей;<br>— «Жизнь 3.0. Быть человеком в эпоху искусственного интеллекта», Макс Тегмарк;<br>— «Вселенная. Происхождение жизни, смысл нашего существования и огромный космос», Шон М. Кэрролл;<br>— «Ложь. Почему говорить правду всегда лучше», Сэм Харрис;<br>— «Искусственный интеллект. Этапы. Угрозы. Стратегии», Ник Бостром;<br>— «Исследование о природе и причинах богатства народов», Адам Смит;<br>— «Радикальная прямота. Как управлять людьми, не теряя человечности», Скотт Ким.<br><br>📖📖📖</p></details></div>
-<div
+<div data-bmc-id="BMC-0083"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2733,7 +2742,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0084"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2756,7 +2765,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0085"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2779,7 +2788,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0086"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2803,7 +2812,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0087"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2826,7 +2835,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0088"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2846,7 +2855,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div id="bmc-0088-recovered-vba-text"><pre>Напиши мне код VBA для презентации на тему [Психологии] в [X] слайдах, не используя плейсхолдеры. {Сюда можно вписать любые свои пожелания}</pre></div><button type="button" onclick="copyToClipboard('bmc-0088-recovered-vba-text')">Копировать</button></div>
-<div
+<div data-bmc-id="BMC-0089"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2869,7 +2878,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div
+<div data-bmc-id="BMC-0090"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2893,7 +2902,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div
+<div data-bmc-id="BMC-0091"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2916,7 +2925,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0092"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2939,7 +2948,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0093"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2964,7 +2973,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0094"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -2989,7 +2998,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0095"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3017,7 +3026,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0096"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3041,7 +3050,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0097"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3065,7 +3074,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/allweonedev/presentation-ai/blob/main/README.md" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0098"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3089,7 +3098,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0099" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3102,7 +3111,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0100" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3115,7 +3124,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0101" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3128,7 +3137,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0102" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3141,7 +3150,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0103" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3154,7 +3163,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0104" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3167,7 +3176,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0105" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3180,7 +3189,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0106" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3193,7 +3202,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0107" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3206,7 +3215,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0108" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3219,7 +3228,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0109" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3232,7 +3241,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0110" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3245,7 +3254,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0111" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3258,7 +3267,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0112" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3271,7 +3280,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0113" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3284,7 +3293,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0114" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3297,7 +3306,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0115" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3310,7 +3319,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <div class="related-links"><a href="https://www.youtube.com/watch?v=114i2Kz-LZA&amp;list=PLakGfbKCei80" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0116" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3323,12 +3332,22 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
+<div class="glass-card" data-bmc-id="BMC-0216"><h3>Данные технических интервью: исходная статья</h3><p>Данные о вопросах интервью пригодны для учебного плана после проверки методики и смещения выборки; не универсальный список всех собеседований.</p><a href="https://habr.com/p/993674/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0220"><h3>Anthropic Academy</h3><p>Учебные курсы оценивать по программе и упражнениям; количество лекций и обещания замены обучения — рекламные утверждения.</p><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0221"><h3>Large Language Model Course</h3><p>Пути обучения базовым знаниям, обучению моделей и инженерии LLM. Выбирать раздел по цели пользователя.</p><a href="https://github.com/mlabonne/llm-course" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0222"><h3>OwnYourCode</h3><p>Практика объяснения сгенерированного кода и проверки понимания; не навязывать экзамены при запросе просто исправить ошибку.</p><a href="https://github.com/DanielPodolsky/ownyourcode" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0225"><h3>Bohrium</h3><p>Платформа поиска и работы с исследованиями. Проверять фактическую цитату и метод статьи, а не доверять количеству документов.</p><a href="https://www.bohrium.com/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0226"><h3>Summarize: публикация об извлечении видео и слайдов</h3><p>Конспект видео зависит от доступного транскрипта и кадров; пересказ не означает просмотр исходного ролика.</p><a href="https://t.me/s/naebnet/14677" target="_blank" rel="noopener noreferrer">Открыть источник</a> <a href="https://github.com/steipete/summarize" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0228"><h3>Шпаргалка 40 методов NumPy: отсутствующее вложение</h3><p>В выгрузке есть заголовок и канал, но нет изображения со списком. Содержание 40 методов не восстанавливается догадкой.</p></div>
+<div class="glass-card" data-bmc-id="BMC-0230"><h3>Цифровой университет Сбера: заявление об ускорении обучения</h3><p>Персональный учебный путь и симуляции — идеи для пилота; ускорение в десять раз остаётся заявлением, пока не изучены условия измерения.</p></div>
 <!-- INSERT_STUDY_HERE -->
-</div></section>
-<section id="prog" class="catalog-section" aria-labelledby="heading-prog"><div class="section-heading"><div><h2 id="heading-prog">Программирование</h2><p>Инструменты и материалы разработчика</p></div><span class="section-total"></span></div><div class="resource-grid">
+</section>
+<section id="prog" data-category="prog">
+
 <!-- INSERT_PROG_HERE -->
-</div></section>
-<section id="dev" class="catalog-section" aria-labelledby="heading-dev"><div class="section-heading"><div><h2 id="heading-dev">Мастерская агентов</h2><p>Навыки, контекст, интерфейсы и рабочие процессы</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="dev" data-category="dev">
+<div data-bmc-id="BMC-0117"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3350,7 +3369,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0118"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3373,7 +3392,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0119"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3396,7 +3415,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0120"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3419,7 +3438,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0121"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3443,7 +3462,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0122"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3467,7 +3486,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0123"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3491,7 +3510,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0124"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3514,7 +3533,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0125"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3537,7 +3556,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0126"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3561,7 +3580,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0127"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3585,7 +3604,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0128"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3609,7 +3628,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0129"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3632,7 +3651,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0130"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3656,7 +3675,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0131"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3682,7 +3701,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0132"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3710,7 +3729,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0133"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3736,7 +3755,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0134"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3763,7 +3782,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0135"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3788,7 +3807,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0136"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3813,7 +3832,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0137"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -3836,7 +3855,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0138" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3849,7 +3868,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0139" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3862,7 +3881,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <div class="related-links"><a href="https://clipchamp.com/en/" target="_blank">Подтверждённый источник</a></div></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0140" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3875,7 +3894,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <p class="historical-note">Архивная копия. Работа сервиса сегодня не подтверждена.</p></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0141" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3888,7 +3907,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0142" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3901,7 +3920,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0143" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3914,7 +3933,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0144" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3927,7 +3946,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0145" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3940,7 +3959,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0146" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3953,7 +3972,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0147" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3966,7 +3985,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0148" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3979,7 +3998,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <div class="related-links"><a href="https://x.com/benjitaylor/status/2116593247854453244" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0149" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -3992,7 +4011,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0150" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4005,7 +4024,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0151" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4018,7 +4037,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0152" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4031,7 +4050,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0153" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4044,7 +4063,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0154" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4057,7 +4076,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0155" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4070,7 +4089,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0156" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4083,7 +4102,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0157" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4096,7 +4115,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0158" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4109,9 +4128,13 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
+<div class="glass-card" data-bmc-id="BMC-0208"><h3>LLM Council</h3><p>Сравнение ответов нескольких моделей, взаимные оценки и итог председателя; дополнительные запросы требуют отдельного измерения пользы.</p><a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0210"><h3>OpenAI Prompt Optimizer</h3><p>Прочитано официальное руководство: узкие оценки и ручная проверка результата. Dataset-backed optimizer объявлен устаревающим; документация указывает закрытие платформы Evals 30 ноября 2026. Переносить метод измерений, не зависимость от исчезающего сервиса.</p><a href="https://developers.openai.com/api/docs/guides/prompt-optimizer" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0219"><h3>PocketPaw</h3><p>Самостоятельный агент с другими полномочиями и каналами связи; полезно изучить границы инструментов и журналирование, а не запускать установщик из поста.</p><a href="https://github.com/pocketpaw/pocketpaw" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <!-- INSERT_DEV_HERE -->
-</div></section>
-<section id="apk" class="catalog-section" aria-labelledby="heading-apk"><div class="section-heading"><div><h2 id="heading-apk">Мобильные приложения</h2><p>Инструменты для телефона</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="apk" data-category="apk">
+<div data-bmc-id="BMC-0159"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4133,7 +4156,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0160"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4155,8 +4178,9 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                     </div>
                 </div>
 <!-- INSERT_APK_HERE -->
-</div></section>
-<section id="sys" class="catalog-section" aria-labelledby="heading-sys"><div class="section-heading"><div><h2 id="heading-sys">Система и утилиты</h2><p>Повседневные инструменты и настройка</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="sys" data-category="sys">
+<div data-bmc-id="BMC-0161"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4180,7 +4204,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0162"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4204,7 +4228,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0163"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4228,7 +4252,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/Jax-Core/JaxCore" target="_blank">Дополнительный источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0164"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4253,7 +4277,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0165"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4276,7 +4300,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0166"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4301,7 +4325,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0167" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4314,7 +4338,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0168" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4327,7 +4351,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <div class="related-links"><a href="https://github.com/Jax-Core/JaxCore" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0169" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4340,7 +4364,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0170" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4353,7 +4377,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0171" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4366,7 +4390,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0172" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4379,7 +4403,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0173" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4392,7 +4416,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0174" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4405,7 +4429,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0175" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4418,7 +4442,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0176" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center shrink-0 border border-cyan-500/20"><i class="fas fa-microchip text-cyan-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4431,9 +4455,15 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
+<div class="glass-card" data-bmc-id="BMC-0214"><h3>Real-ESRGAN</h3><p>Отдельный инструмент восстановления изображений; требуются модель, вычислительные ресурсы и проверка визуальных артефактов.</p><a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0217"><h3>ASUS GlideX</h3><p>Зеркалирование и расширение экрана — отдельная настройка устройств; не часть интеллекта Codex.</p><a href="https://www.asus.com/support/faq/1046842/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0218"><h3>Voicebox — локальная студия речи</h3><p>Отдельный медиапроцесс. Не устанавливать модели и не подключать MCP автоматически; сопоставление двух публикаций требует первичных свидетельств.</p><a href="https://github.com/jamiepine/voicebox" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0224"><h3>Bad Website Blocklist</h3><p>Фильтрация поискового шума — отдельный инструмент; блоклист не является доказательством надёжности оставшихся сайтов.</p><a href="https://t.me/s/exploitex/31855" target="_blank" rel="noopener noreferrer">Открыть источник</a> <a href="https://github.com/popcar2/BadWebsiteBlocklist" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0231"><h3>MimikaStudio — отдельная локальная студия речи</h3><p>Точный адрес восстановлен из kostylofficial/5577. Прочитаны функции, платформы и лицензирование: исходник описывает macOS/Apple Silicon, Windows запланирован; рекламная доступность на Windows не подтверждена. Это другой проект, чем Voicebox; автоматическое подключение MCP не выполняется.</p><a href="https://github.com/BoltzmannEntropy/MimikaStudio" target="_blank" rel="noopener noreferrer">Открыть источник</a> <a href="https://boltzmannentropy.github.io/mimikastudio.github.io/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <!-- INSERT_SYS_HERE -->
-</div></section>
-<section id="osint" class="catalog-section" aria-labelledby="heading-osint"><div class="section-heading"><div><h2 id="heading-osint">Поиск и безопасность</h2><p>Исследование открытых источников</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="osint" data-category="osint">
+<div data-bmc-id="BMC-0177"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4457,7 +4487,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0178"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4481,7 +4511,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0179"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4505,7 +4535,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0180"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4529,7 +4559,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0181"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4552,7 +4582,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/mendableai/open-lovable" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0182"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4575,7 +4605,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0183"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4599,7 +4629,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0184"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4623,7 +4653,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://geospy.ai/" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0185"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4648,7 +4678,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0186"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4676,7 +4706,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0187"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4702,7 +4732,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0188"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4727,7 +4757,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/accomplish-ai/coworker" target="_blank">Подтверждённый источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0189"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4750,7 +4780,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0190" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20"><i class="fas fa-eye text-red-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4763,7 +4793,7 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0191" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20"><i class="fas fa-eye text-red-400 text-lg"></i></div>
             <div class="flex-1">
@@ -4776,9 +4806,11 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
+<div class="glass-card" data-bmc-id="BMC-0215"><h3>World Monitor</h3><p>Пример агрегации источников, актуальности и визуализации; агрегированный показатель не заменяет доказательства первоисточника.</p><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <!-- INSERT_OSINT_HERE -->
-</div></section>
-<section id="ideas" class="catalog-section" aria-labelledby="heading-ideas"><div class="section-heading"><div><h2 id="heading-ideas">Идеи</h2><p>Заметки, которые стоит развить</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="ideas" data-category="ideas">
+<div data-bmc-id="BMC-0192"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4802,7 +4834,7 @@ My goals: [insert goals].
 1. Break them into 3-5 main focus areas for the week.
 2. Suggest 2-3 tasks per area, spread across Mon–Fri.
 3. Add 1 buffer block each day for unexpected tasks.</pre></div><button type="button" onclick="copyToClipboard('bmc-0192-weekly-plan-text')">Копировать</button></div>
-<div
+<div data-bmc-id="BMC-0193"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4828,7 +4860,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0194"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4852,7 +4884,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div
+<div data-bmc-id="BMC-0195"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4877,7 +4909,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0196"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4901,7 +4933,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 <div class="related-links"><a href="https://github.com/monkeytypegame/monkeytype" target="_blank">Дополнительный источник</a></div></div>
-<div
+<div data-bmc-id="BMC-0197"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4928,8 +4960,9 @@ My goals: [insert goals].
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
 <!-- INSERT_IDEAS_HERE -->
-</div></section>
-<section id="fun" class="catalog-section" aria-labelledby="heading-fun"><div class="section-heading"><div><h2 id="heading-fun">Вдохновение и отдых</h2><p>Игры, видео и находки</p></div><span class="section-total"></span></div><div class="resource-grid"><div
+</section>
+<section id="fun" data-category="fun">
+<div data-bmc-id="BMC-0198"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4952,7 +4985,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0199"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4975,7 +5008,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0200"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -4999,7 +5032,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 <p class="historical-note">Архивная копия. Работа сервиса сегодня не подтверждена.</p></div>
-<div
+<div data-bmc-id="BMC-0201"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -5022,7 +5055,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0202"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -5045,7 +5078,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div
+<div data-bmc-id="BMC-0203"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
                         <div
@@ -5069,7 +5102,7 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0204" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
             <div class="flex-1">
@@ -5082,7 +5115,7 @@ My goals: [insert goals].
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0205" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
             <div class="flex-1">
@@ -5095,7 +5128,7 @@ My goals: [insert goals].
             </div>
         </div>
     <div class="related-links"><a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0206" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
             <div class="flex-1">
@@ -5108,7 +5141,7 @@ My goals: [insert goals].
             </div>
         </div>
     </div>
-<div class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
+<div data-bmc-id="BMC-0207" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
             <div class="flex-1">
@@ -5121,10 +5154,11 @@ My goals: [insert goals].
             </div>
         </div>
     </div>
+<div class="glass-card" data-bmc-id="BMC-0229"><h3>Объявление о Геминидах</h3><p>Сезонная новость, не улучшение Codex. Дата и интенсивность требуют отдельного астрономического источника при актуальном вопросе.</p></div>
 <!-- INSERT_FUN_HERE -->
-</div></section>
-<section id="shop" class="catalog-section" aria-labelledby="heading-shop"><div class="section-heading"><div><h2 id="heading-shop">Список желаний</h2><p>Вещи и покупки на будущее</p></div><span class="section-total"></span></div><div class="resource-grid">
+</section>
+<section id="shop" data-category="shop">
+
 <!-- INSERT_SHOP_HERE -->
-</div></section>
-</div>
-<footer><span>Bookmarkcore · твоя коллекция, твой следующий шаг</span><div><button id="export-favorites" type="button">Сохранить избранное</button><label class="import-label" for="import-favorites">Загрузить избранное</label><input id="import-favorites" type="file" accept="application/json,.json" class="sr-only"></div></footer></div></main><div id="toast" role="status" aria-live="polite"></div><script src="search-core.js"></script><script src="filters.js"></script></body></html>
+</section></template>
+<script src="taskmap-core.js"></script><script src="map-app.js"></script></body></html>
