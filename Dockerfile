@@ -14,9 +14,8 @@ RUN python -m pip install --no-cache-dir -r requirements.txt \
     && mkdir -p /var/data \
     && chown 10001:10001 /var/data
 
-COPY main.py catalog_parser.py curation_queue.py curation_worker.py curation_policy.py curation_publish.py link_review.py ./
-USER 10001:10001
+COPY main.py bot_state.py container_start.py catalog_parser.py curation_queue.py curation_worker.py curation_policy.py curation_publish.py link_review.py ./
 EXPOSE 8080
 HEALTHCHECK --start-period=30s --interval=30s --timeout=5s \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()"]
-CMD ["python", "-u", "main.py"]
+ENTRYPOINT ["python", "container_start.py"]

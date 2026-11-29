@@ -2,6 +2,8 @@
 !Dockerfile
 !requirements.txt
 !main.py
+!bot_state.py
+!container_start.py
 !catalog_parser.py
 !curation_queue.py
 !curation_worker.py

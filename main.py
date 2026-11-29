@@ -23,6 +23,7 @@ from aiogram.enums import ParseMode
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.methods import GetUpdates
 from dotenv import load_dotenv
+from bot_state import state_directory
 from catalog_parser import parse_catalog
 from curation_queue import CurationQueue, extract_candidates
 from curation_worker import LinkCurator, read_with_models
@@ -651,18 +652,6 @@ async def start_web_server(session):
     await site.start()
     logger.info(f"🌍 Web server started on port {port}")
     return runner
-
-
-def state_directory():
-    configured = os.getenv('BOT_STATE_DIR')
-    if not configured:
-        return Path(__file__).parent / '.local'
-    directory = Path(configured)
-    if not directory.is_absolute():
-        raise ValueError('BOT_STATE_DIR должен быть абсолютным путём.')
-    if os.getenv('BOT_REQUIRE_MOUNT') == '1' and not directory.is_mount():
-        raise ValueError('Постоянный диск BOT_STATE_DIR не примонтирован.')
-    return directory
 
 
 def validate_config():

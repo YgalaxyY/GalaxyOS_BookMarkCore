@@ -8,7 +8,7 @@
 
 1. Открой [Northflank](https://app.northflank.com/) и настрой Developer Sandbox. Создай проект `bookmarkcore` на Northflank Cloud. В нём нужен один Combined Service с именем `bookmarkcore-bot`.
 2. Источник `https://github.com/YgalaxyY/GalaxyOS_BookMarkCore.git`, ветка `bot-runtime`, сборка `/Dockerfile`, контекст `/`. Выбери один экземпляр в рамках Sandbox. Порт `8080` используй для внутренней проверки HTTP `/healthz`. [Сборка и запуск](https://northflank.com/docs/v1/application/getting-started/build-and-deploy-your-code)
-3. Добавь один постоянный том Smallest available / Single Read/Write в `/var/data`. Процесс пишет очередь SQLite от UID 10001. Если Northflank подмонтировал новый том без права записи, выставь владельца `10001:10001` на корне тома средствами площадки перед запуском. При выборе размера проверь итоговый расход Sandbox. [Постоянный том](https://northflank.com/docs/v1/application/databases-and-persistence/add-a-volume)
+3. Добавь один постоянный том минимального доступного размера, Single Read/Write, в `/var/data`. Стартовый процесс проверит точку монтирования, выставит владельца корня тома и запустит бота от UID 10001. При выборе размера проверь итоговый расход Sandbox. [Постоянный том](https://northflank.com/docs/v1/application/databases-and-persistence/add-a-volume)
 4. В Runtime Variables задай `REPO_NAME=YgalaxyY/GalaxyOS_BookMarkCore`, `REPO_BRANCH=main`, `FILE_PATH=index.html`. Ключи `TG_TOKEN`, `GITHUB_TOKEN` и `ADMIN_ID` передаются через секреты хостинга. `HF_TOKEN` опционален.
 5. Перед первым облачным опросом выполни проверку очереди и переключение из раздела ниже. После старта облачного сервиса дождись успешного `/healthz`, проверь `/auto_status` и реальную публикацию по новой ссылке. Перезапусти сервис и проверь сохранение результата в очереди.
 
@@ -39,4 +39,4 @@ docker run -d --name bookmarkcore-bot --restart unless-stopped --stop-timeout 60
 docker inspect --format '{{.State.Health.Status}}' bookmarkcore-bot
 ```
 
-Внешний порт для опроса Telegram не требуется. Для подключаемого вручную каталога дай права записи UID `10001`. Порядок переключения и контроль первой публикации те же, что для Render.
+Внешний порт для опроса Telegram не требуется. При переносе существующего файла SQLite проверь, что UID `10001` может читать и писать его. Порядок переключения и контроль первой публикации те же, что для Render.
