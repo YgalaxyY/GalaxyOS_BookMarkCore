@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "updated_at": "2026-11-29T13:30:11.723296+00:00",
   "resources": [
     {
       "id": "BMC-0002",
@@ -3502,6 +3503,39 @@
       "archive_reason": "",
       "reviewed_on": "2026-11-29",
       "reading_scope": "Изучены указанные в разборе материалы; работа продукта отдельно не испытывалась."
+    },
+    {
+      "id": "AUTO-40c2c54a4c6490e8e3",
+      "title": "GitHub - astral-sh/ruff: An extremely fast Python linter and code formatter, written in Rust. · GitHub",
+      "section": "prog",
+      "status": "page_read",
+      "summary": "An extremely fast Python linter and code formatter, written in Rust. - astral-sh/ruff",
+      "details": "An extremely fast Python linter and code formatter, written in Rust. - astral-sh/ruff",
+      "caveats": [
+        "Автоматически прочитан доступный текст страницы. Работа программы и заявленные результаты не испытывались."
+      ],
+      "urls": [
+        "https://github.com/astral-sh/ruff"
+      ],
+      "archive_reason": "",
+      "reviewed_on": "2026-11-29",
+      "reading_scope": "Автоматический разбор доступного публичного текста; не полное изучение репозитория или курса.",
+      "automated": true,
+      "review_state": "checked",
+      "route_matches": [
+        {
+          "task": "code",
+          "step": 3,
+          "why": "По доступному описанию назначение связано с задачей «работа с кодом». Применимость к твоему случаю стоит сверить с условиями источника."
+        }
+      ],
+      "source_check": {
+        "http_status": 200,
+        "checked_at": "2026-11-29T13:30:06.654395+00:00",
+        "content_sha256": "eee66f57aad1be258dfc1bfda790a025c4e0aa61e02263eb9a95969615bf3d8e",
+        "content_truncated": false
+      },
+      "source_text_characters": 10875
     }
   ],
   "tasks": [
@@ -3649,7 +3683,8 @@
           "check": "Исходная проблема исчезла, а работающие сценарии сохранились.",
           "resources": [
             "BMC-0130",
-            "BMC-0157"
+            "BMC-0157",
+            "AUTO-40c2c54a4c6490e8e3"
           ]
         },
         {
