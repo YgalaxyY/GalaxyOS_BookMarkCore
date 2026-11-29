@@ -1,8 +1,20 @@
-# Bookmarkcore на Render
+# Круглосуточный Bookmarkcore
 
 Круглосуточный сервис обрабатывает входящие ссылки, пока домашний компьютер выключен. Он читает публичные страницы, хранит очередь на диске и публикует изменения в действующем каталоге GitHub Pages.
 
-Рекомендуемая конфигурация — Render Starter с диском 1 ГБ. По тарифам на 29 ноября 2026 это около $7,25 в месяц до налогов и возможных расходов сверх включённых лимитов. Бесплатный веб-сервис Render засыпает при отсутствии входящих запросов и теряет локальную SQLite при остановке. [Тарифы](https://render.com/pricing) · [Диски](https://render.com/docs/disks) · [Бесплатные сервисы](https://render.com/docs/free)
+## Бесплатный вариант: Northflank Developer Sandbox
+
+В Sandbox заявлена работа без засыпания и поддержка постоянных томов. Бесплатная квота общая для аккаунта. Northflank требует подтверждение платёжного метода при регистрации. Проверь, что выбран Sandbox Free и показано $0 для выбранного сервиса и тома. [Тарифы Northflank](https://northflank.com/pricing)
+
+1. Открой [Northflank](https://app.northflank.com/) и настрой Developer Sandbox. Создай проект `bookmarkcore` на Northflank Cloud. В нём нужен один Combined Service с именем `bookmarkcore-bot`.
+2. Источник `https://github.com/YgalaxyY/GalaxyOS_BookMarkCore.git`, ветка `bot-runtime`, сборка `/Dockerfile`, контекст `/`. Выбери один экземпляр в рамках Sandbox. Порт `8080` используй для внутренней проверки HTTP `/healthz`. [Сборка и запуск](https://northflank.com/docs/v1/application/getting-started/build-and-deploy-your-code)
+3. Добавь один постоянный том Smallest available / Single Read/Write в `/var/data`. Процесс пишет очередь SQLite от UID 10001. Если Northflank подмонтировал новый том без права записи, выставь владельца `10001:10001` на корне тома средствами площадки перед запуском. При выборе размера проверь итоговый расход Sandbox. [Постоянный том](https://northflank.com/docs/v1/application/databases-and-persistence/add-a-volume)
+4. В Runtime Variables задай `REPO_NAME=YgalaxyY/GalaxyOS_BookMarkCore`, `REPO_BRANCH=main`, `FILE_PATH=index.html`. Ключи `TG_TOKEN`, `GITHUB_TOKEN` и `ADMIN_ID` передаются через секреты хостинга. `HF_TOKEN` опционален.
+5. Перед первым облачным опросом выполни проверку очереди и переключение из раздела ниже. После старта облачного сервиса дождись успешного `/healthz`, проверь `/auto_status` и реальную публикацию по новой ссылке. Перезапусти сервис и проверь сохранение результата в очереди.
+
+## Render Starter и переключение
+
+Render Starter с диском 1 ГБ стоит около $7,25 в месяц до налогов и возможных расходов сверх включённых лимитов. Бесплатный веб-сервис Render засыпает при отсутствии входящих запросов и теряет локальную SQLite при остановке. [Тарифы](https://render.com/pricing) · [Диски](https://render.com/docs/disks) · [Бесплатные сервисы](https://render.com/docs/free)
 
 ## Развёртывание и переключение
 
