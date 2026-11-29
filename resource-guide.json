@@ -3506,10 +3506,10 @@
     },
     {
       "id": "AUTO-40c2c54a4c6490e8e3",
-      "title": "GitHub - astral-sh/ruff: An extremely fast Python linter and code formatter, written in Rust. · GitHub",
+      "title": "astral-sh/ruff",
       "section": "prog",
       "status": "page_read",
-      "summary": "An extremely fast Python linter and code formatter, written in Rust. - astral-sh/ruff",
+      "summary": "Линтер и форматировщик кода для поиска типичных ошибок и единого стиля. Перед запуском сверь поддерживаемый язык и правила своего проекта.",
       "details": "An extremely fast Python linter and code formatter, written in Rust. - astral-sh/ruff",
       "caveats": [
         "Автоматически прочитан доступный текст страницы. Работа программы и заявленные результаты не испытывались."
@@ -3526,17 +3526,17 @@
         {
           "task": "code",
           "step": 3,
-          "why": "По доступному описанию назначение связано с задачей «работа с кодом». Применимость к твоему случаю стоит сверить с условиями источника."
+          "why": "Линтер и форматировщик кода для поиска типичных ошибок и единого стиля. Перед запуском сверь поддерживаемый язык и правила своего проекта."
         }
       ],
       "source_check": {
         "http_status": 200,
-        "checked_at": "2026-11-29T13:30:06.654395+00:00",
-        "content_sha256": "eee66f57aad1be258dfc1bfda790a025c4e0aa61e02263eb9a95969615bf3d8e",
+        "checked_at": "2026-11-29T13:22:58.227439+00:00",
+        "content_sha256": "ade4d8404d680fffe2b8d682f1ef91a90c697757d24ace7a75206a7bc49e0a1a",
         "content_truncated": false
       },
       "source_text_characters": 10875
     }
   ],
-  "updated_at": "2026-11-29T13:30:11.723296+00:00"
+  "updated_at": "2026-11-29T13:34:14.732207+00:00"
 }
