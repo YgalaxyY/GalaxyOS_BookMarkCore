@@ -13,3 +13,18 @@
 5. Если переключение не прошло, останови или приостанови облачный сервис в панели, затем запусти `Start-Bot.bat` на ПК. Если облачный экземпляр уже принял новые ссылки, сначала проверь его очередь. Один токен должен обслуживать один активный процесс опроса.
 
 `/healthz` показывает, что Telegram недавно успешно ответил на опрос. Путь `BOT_STATE_DIR=/var/data` хранит SQLite. `BOT_REQUIRE_MOUNT=1` останавливает запуск при отсутствии постоянного диска. Публичное состояние не содержит адресов, сообщений, идентификаторов или ключей.
+
+## Собственный сервер
+
+Для постоянно включённого Linux-сервера с Docker есть `Dockerfile` в той же ветке. Он запускает непривилегированный процесс и берёт ключи из среды контейнера. На сервере создай приватный файл с перечисленными выше переменными, добавь `REPO_NAME=YgalaxyY/GalaxyOS_BookMarkCore`, `REPO_BRANCH=main`, `FILE_PATH=index.html` и выполни из корня клона:
+
+```sh
+docker build -t bookmarkcore-bot .
+docker volume create bookmarkcore-queue
+docker run -d --name bookmarkcore-bot --restart unless-stopped --stop-timeout 60 \
+  --env-file /path/to/bot.env --mount source=bookmarkcore-queue,target=/var/data \
+  bookmarkcore-bot
+docker inspect --format '{{.State.Health.Status}}' bookmarkcore-bot
+```
+
+Внешний порт для опроса Telegram не требуется. Для подключаемого вручную каталога дай права записи UID `10001`. Порядок переключения и контроль первой публикации те же, что для Render.

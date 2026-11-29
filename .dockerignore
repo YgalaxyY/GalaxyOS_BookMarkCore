@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+!catalog_parser.py
+!curation_queue.py
+!curation_worker.py
+!curation_policy.py
+!curation_publish.py
+!link_review.py
