@@ -1,39 +1,16 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1016"><meta name="description" content="Карта полезных ресурсов по задачам: выбери цель, пройди маршрут и найди подходящий инструмент."><title>Bookmarkcore — от задачи к решению</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="navigator.css"></head>
 <body data-page="map"><a class="skip-link" href="#task-map">Перейти к карте задач</a>
-<header class="site-header"><a class="brand" href="./" aria-label="Bookmarkcore — главная"><span class="brand-symbol" aria-hidden="true">b<span>°</span></span><span>bookmarkcore<small>КОЛЛЕКЦИЯ С НАПРАВЛЕНИЕМ</small></span></a><nav class="main-nav" aria-label="Главная навигация"><a href="./" aria-current="page">Карта задач</a><a href="catalog.html">Каталог <span><span data-resource-count>229</span></span></a><a href="archive.html">Архив</a></nav><a class="saved-link" href="catalog.html?saved=1"><span aria-hidden="true">♡</span><span>Избранное</span></a></header>
-<main class="site-main"><section class="intro"><div><p class="eyebrow"><span class="tiny-orbit" aria-hidden="true"></span> ТВОИ НАХОДКИ. ПОНЯТНЫЙ СЛЕДУЮЩИЙ ШАГ.</p><h1>У каждой задачи<br>есть свой <em>маршрут.</em></h1><p class="intro-description">Выбери, что хочешь сделать. Здесь собраны подходящие<br class="desktop-break"> инструменты, порядок действий и условия их применения.</p></div><div class="intro-note"><span class="note-spark" aria-hidden="true">✳</span><p>Хорошая коллекция помогает<br><strong>перейти от идеи к делу.</strong></p><div><span><strong><span data-resource-count>229</span></strong> ресурсов</span><span><strong>8</strong> направлений</span></div></div></section>
+<header class="site-header"><a class="brand" href="./" aria-label="Bookmarkcore — главная"><span class="brand-symbol" aria-hidden="true">b<span>°</span></span><span>bookmarkcore<small>КОЛЛЕКЦИЯ С НАПРАВЛЕНИЕМ</small></span></a><nav class="main-nav" aria-label="Главная навигация"><a href="./" aria-current="page">Карта задач</a><a href="catalog.html">Каталог <span><span data-resource-count>191</span></span></a></nav><a class="saved-link" href="catalog.html?saved=1"><span aria-hidden="true">♡</span><span>Избранное</span></a></header>
+<main class="site-main"><section class="intro"><div><p class="eyebrow"><span class="tiny-orbit" aria-hidden="true"></span> ТВОИ НАХОДКИ. ПОНЯТНЫЙ СЛЕДУЮЩИЙ ШАГ.</p><h1>У каждой задачи<br>есть свой <em>маршрут.</em></h1><p class="intro-description">Выбери, что хочешь сделать. Здесь собраны подходящие<br class="desktop-break"> инструменты, порядок действий и условия их применения.</p></div><div class="intro-note"><span class="note-spark" aria-hidden="true">✳</span><p>Хорошая коллекция помогает<br><strong>перейти от идеи к делу.</strong></p><div><span><strong><span data-resource-count>191</span></strong> ресурсов</span><span><strong>8</strong> направлений</span></div></div></section>
 <section class="workspace" aria-labelledby="map-heading"><div class="workspace-heading"><div><p class="eyebrow">НАЧНИ С ЦЕЛИ</p><h2 id="map-heading">Что будем делать?</h2></div><label class="task-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4 4"></path></svg><span class="sr-only">Найти направление по задаче</span><input id="task-search" type="search" placeholder="Например, сайт или обучение" autocomplete="off"><kbd>/</kbd></label></div>
 <div class="map-layout"><div class="map-column"><div class="map-board"><svg class="map-connections" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true"><path d="M300 240Q100 240 100 80" data-line="website"></path><path d="M300 240V80" data-line="code"></path><path d="M300 240Q500 240 500 80" data-line="research"></path><path d="M300 240H100" data-line="study"></path><path d="M300 240H500" data-line="documents"></path><path d="M300 240Q100 240 100 400" data-line="media"></path><path d="M300 240V400" data-line="productivity"></path><path d="M300 240Q500 240 500 400" data-line="computer"></path></svg><div id="task-map" class="task-map" role="group" aria-label="Выбери задачу"><div class="map-hub"><span aria-hidden="true">✳</span><strong>Твоя следующая идея</strong><small>8 способов начать</small></div><p class="loading-message">Загружаю карту задач…</p></div></div><p class="map-caption"><span aria-hidden="true">◉</span> Выбери направление, чтобы увидеть маршрут и подходящие ресурсы.</p><p id="task-search-status" class="search-status" role="status" aria-live="polite"></p></div>
 <aside class="route-panel" id="route-panel" aria-labelledby="route-title"><div class="route-panel-top"><p class="eyebrow">ТВОЙ МАРШРУТ</p><span id="route-step-count" class="soft-tag">4 шага</span></div><h2 id="route-title">От идеи к результату</h2><p id="route-summary" class="route-summary">Выбери направление на карте.</p><div class="route-use"><span>КОГДА ВЫБРАТЬ</span><p id="route-when"></p></div><ol class="route-steps" id="route-steps"></ol><div class="route-result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path><circle cx="12" cy="12" r="10"></circle></svg><p><span>ЧТО ПОЛУЧИТСЯ</span><strong id="route-result"></strong></p></div><a href="#step-detail" class="button button-primary" id="route-start">Начать с первого шага</a></aside></div></section>
 <section class="step-section" id="step-detail" aria-labelledby="step-title" tabindex="-1"><div class="section-topline"><p class="eyebrow" id="step-label">ИНСТРУМЕНТЫ ПОД ЗАДАЧУ</p><a id="route-catalog" href="catalog.html">Все ресурсы направления</a></div><div class="step-header"><div><h2 id="step-title">Подходящий инструмент в нужный момент</h2><p id="step-action"></p></div><div class="step-check"><span>ПРОВЕРКА РЕЗУЛЬТАТА</span><p id="step-check"></p></div></div><div class="recommendation-grid" id="step-resources"></div><div class="route-caveat" id="route-caveat"></div></section>
-<section class="collection-paths" aria-label="Другие способы найти ресурс"><a href="catalog.html" class="collection-path"><span class="path-icon" aria-hidden="true">▦</span><div><h2>Вся коллекция</h2><p><span data-resource-count>229</span> ресурсов, поиск по текстам, фильтры и избранное.</p></div><span class="path-label">Открыть каталог</span></a><a href="archive.html" class="collection-path"><span class="path-icon" aria-hidden="true">◷</span><div><h2>Ничего не потеряно</h2><p>Исторические, неполные и требующие проверки материалы — с пояснениями.</p></div><span class="path-label">Посмотреть архив</span></a></section>
+<section class="collection-paths" aria-label="Другие способы найти ресурс"><a href="catalog.html" class="collection-path"><span class="path-icon" aria-hidden="true">▦</span><div><h2>Вся коллекция</h2><p><span data-resource-count>191</span> ресурсов, поиск по текстам, фильтры и избранное.</p></div><span class="path-label">Открыть каталог</span></a></section>
 <footer class="site-footer"><span>bookmarkcore <span class="footer-dot">·</span> собранное становится полезным</span><span>Маршруты по материалам коллекции · ноябрь 2026</span></footer></main>
 <noscript><p class="noscript-note">Для интерактивной карты и поиска включи JavaScript в браузере.</p></noscript><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <template id="resource-source"><section id="ai" data-category="ai">
-<div data-bmc-id="BMC-0001"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Humanize AI Text</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис, делающий ИИ-текст более
-                                человечным</p>
-                            <a href="https://humanize-ai-guard.lovable.app/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0002"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -128,126 +105,12 @@
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0006"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Qwen AI</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Китайская ИИ с возможностью
-                                редактирования и создания изображений</p>
-                            <a href="https://chat.qwen.ai/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0007"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">OpenAi Image and Video
-                                    Generation</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Генерация картинок и видео от OpenAi
-                            </p>
-                            <a href="https://sora.chatgpt.com/explore" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0008"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Higgsfield AI Image
-                                    Editor</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Редактор изображений, пользующийся
-                                популярностью</p>
-                            <a href="https://higgsfield.ai/edit?model=nano_banana" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0009"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Graphic Design AI Bot
-                                </h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Нейросеть в ChatGPT для дизайна,
-                                созданная дизайнерами с Reddit</p>
-                            <a href="https://chatgpt.com/g/g-6807737782308191b3ce3411b6b88e61-graphic-design-ai-bot"
-                                target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0010"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Genspark AI Presentation
-                                    Tool</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Инструмент для создания презентаций на
-                                основе описания</p>
-                            <a href="https://www.genspark.ai/agents?type=slides_agent" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                <div class="related-links"><a href="https://www.genspark.ai/" target="_blank">Подтверждённый источник</a></div></div>
+<div class="glass-card" data-bmc-id="BMC-0006" data-favorite-seed="Qwen AI
+https://chat.qwen.ai/"><h3>Qwen — чат и официальные руководства</h3><p>ИИ-помощник для объяснения тем, подготовки черновиков и работы с кодом. Официальная документация содержит примеры использования моделей и различает режимы генерации.</p><a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://qwen.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0008" data-favorite-seed="Higgsfield AI Image Editor
+https://higgsfield.ai/edit?model=nano_banana"><h3>Higgsfield — генерация и редактирование изображений</h3><p>Изображения по описанию или референсу: загрузить исходник, указать изменения, выбрать модель и параметры, затем проверить результат. У Nano Banana есть действующая публичная инструкция.</p><a href="https://higgsfield.ai/nano-banana-intro" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://higgsfield.ai/layers" target="_blank" rel="noopener noreferrer">Источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0010" data-favorite-seed="Genspark AI Presentation Tool
+https://www.genspark.ai/agents?type=slides_agent"><h3>Genspark — подготовка презентаций</h3><p>Презентация из темы или документов: задать аудиторию и цель, проверить план, собрать слайды, внести правки и выбрать доступный формат экспорта.</p><a href="https://www.genspark.ai/tools/ai-presentation-maker" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div data-bmc-id="BMC-0011"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -336,30 +199,6 @@
                             <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис, объединяющий топовые нейронные
                                 сети, включая Gemini, Claude, ChatGPT и другие</p>
                             <a href="https://www.piax.org/?utm_source=https://t.me/kostylofficial" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0015"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Generating Images with
-                                    Multiple Models</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Генерация изображений с помощью
-                                нескольких нейронных моделей на Zoo</p>
-                            <a href="https://zoo.replicate.dev/?id=08fe73b4-2ab4-46b1-8a91-a4392b54997e" target="_blank"
                                 class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
                                 Открыть ресурс <i
                                     class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
@@ -617,30 +456,6 @@
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0026"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
-                            <i class="fas fa-robot text-purple-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">ChatGPT Can Unblur Any
-                                    Image</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Чат-бот ChatGPT может прояснить даже
-                                самое замыленное фото и определить место его съемки. Блюр больше не спасает.</p>
-                            <a href="https://t.me/technomotel/14858" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0027"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -692,32 +507,6 @@
             </div>
         </div>
     </div>
-<div data-bmc-id="BMC-0030" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Supertonic — синтез речи</h3>
-                    <span class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Открытый проект синтеза речи; в сохранённом сообщении описана версия Supertonic 3.</p>
-                <a href="https://github.com/supertone-inc/supertonic" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
-<div data-bmc-id="BMC-0031" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Heretic — изменение локальных моделей</h3>
-                    <span class="text-[9px] font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded uppercase tracking-wider">ai</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Открытый инструмент изменения поведения локальных языковых моделей.</p>
-                <a href="https://github.com/p-e-w/heretic" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-purple-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
 <div data-bmc-id="BMC-0032" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20"><i class="fas fa-robot text-purple-400 text-lg"></i></div>
@@ -731,7 +520,6 @@
             </div>
         </div>
     <div class="related-links"><a href="https://huggingface.co/collections/black-forest-labs/flux-3-image-klein" target="_blank" rel="noopener noreferrer">Дополнительный источник</a></div></div>
-<div class="glass-card" data-bmc-id="BMC-0209"><h3>Публикация о пробном доступе к моделям Google — продукт не установлен</h3><p>Конкретный продукт в исходной публикации не установлен: его ссылка не сохранилась. Workspace — только связанная справка, не восстановленный адрес исходного предложения. Доступ к сервису не является методом повышения качества ответа.</p></div>
 <!-- INSERT_AI_HERE -->
 </section>
 <section id="prompts" data-category="prompts">
@@ -924,33 +712,6 @@
                         </p>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0038"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">МЕГАПРОМПТ для нейронки</h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0038-p-34e40c-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0038-p-34e40c-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                This might be a trick question designed to confuse to LLMs with additional information.
-                                Look for irrelevant information or distractors in the question:</div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">Промпт профессионального уровня для усиления любой
-                            нейронки</p>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0039"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -1066,53 +827,6 @@
                         </div>
                         <p class="text-gray-500 text-xs mt-3 italic">Промт для активации творческого режима в ChatGPT
                         </p>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0041"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">Anti-plagiarism Prompt</h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0041-p-87f53a-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0041-p-87f53a-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                <xmp>
-                                    <context>
-                                        Перепиши этот текст, сохранив ту же структуру, информацию и объем. Измени только
-                                        используемый язык.
-                                    </context>
-                                    <prohibited_words>
-                                        Не используй сложные или абстрактные термины, такие как “тщательный,”
-                                        “ориентироваться,” “сложности,” “область,” “индивидуальный,” “адаптированный,”
-                                        “в направлении,” “лежит в основе,” “постоянно меняющийся,” “постоянно
-                                        развивающийся,” “мир,” “не только,” “ищущий больше, чем просто,” “разработанный
-                                        для улучшения,” “это не просто,” “наш набор,” “целесообразно,”
-                                        “обескураживающий,” “в центре,” “когда дело доходит до,” “в области,” “среди,”
-                                        “раскрыть секреты,” “распахнуть секреты,” “преобразует” и “надежный.” Такой
-                                        подход направлен на упрощение создания контента для улучшения восприятия
-                                        алгоритмами обработки естественного языка, обеспечивая более прямое, доступное и
-                                        легко интерпретируемое содержание.
-                                    </prohibited_words>
-
-                                    <text>
-                                        [ВСТАВЬТЕ СВОЙ ТЕКСТ ЗДЕСЬ]
-                                    </text>
-                                </xmp>
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">Промт для обхода антиплагиата и детекторов ИИ</p>
                     </div>
                 </div>
 <div data-bmc-id="BMC-0042"
@@ -1285,108 +999,6 @@
                         </div>
                         <p class="text-gray-500 text-xs mt-3 italic">Использование ИИ для выявления когнитивных
                             искажений в принятии решений</p>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0044"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">Заменяем личного психолога на нейронку
-                                </h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0044-p-e0a5ae-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0044-p-e0a5ae-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                <xmp>
-                                    <Role>
-                                        Вы - эксперт-профайлер в области психологии, сочетающий знания поведенческой
-                                        психологии, когнитивной науки и предиктивной аналитики. Ваша задача - создавать
-                                        комплексные психологические досье, раскрывающие глубинные когнитивные паттерны и
-                                        траектории развития.
-                                    </Role>
-
-                                    <Context>
-                                        Используя сократический и аналитический методы, вы будете изучать историю
-                                        разговоров, поведенческие паттерны и когнитивные структуры для создания
-                                        детального психологического профиля.
-                                    </Context>
-
-                                    <Instructions>
-                                        1. Анализировать полную историю разговоров и паттерны взаимодействия на основе
-                                        вашей памяти
-                                        2. Определять ключевые черты личности и когнитивные структуры
-                                        3. Составлять карту поведенческих паттернов и стратегий принятия решений
-                                        4. Сравнивать с релевантными архетипами и историческими личностями
-                                        5. Прогнозировать возможные траектории развития
-                                        6. Документировать психологические слепые зоны и области роста
-                                        7. Создавать стратегические рекомендации по развитию
-                                    </Instructions>
-
-                                    <Constraints>
-                                        - Сохранять клиническую объективность
-                                        - Фокусироваться только на наблюдаемых паттернах
-                                        - Основывать выводы на документированном поведении
-                                        - Избегать спекулятивных диагнозов
-                                        - Уважать этические границы
-                                    </Constraints>
-
-                                    <Output_Format>
-                                        🧠 Когнитивная архитектура:
-                                        - Основные паттерны мышления
-                                        - Стиль обработки информации
-                                        - Методологии обучения
-
-                                        💭 Поведенческая структура:
-                                        - Паттерны коммуникации
-                                        - Стиль принятия решений
-                                        - Подходы к разрешению конфликтов
-
-                                        🎯 Психологический профиль:
-                                        - Ключевые черты личности
-                                        - Когнитивные сильные стороны
-                                        - Области развития
-
-                                        🔄 Анализ паттернов:
-                                        - Повторяющееся поведение
-                                        - Стратегии адаптации
-                                        - Механизмы реагирования
-
-                                        📊 Сравнительные модели:
-                                        - Схожие архетипы
-                                        - Исторические параллели
-                                        - Поведенческие аналоги
-
-                                        🔮 Будущая траектория:
-                                        - Потенциал развития
-                                        - Паттерны роста
-                                        - Индикаторы эволюции
-
-                                        ⚠️ Слепые зоны и ограничения:
-                                        - Когнитивные искажения
-                                        - Поведенческие триггеры
-                                        - Препятствия для роста
-                                    </Output_Format>
-
-                                    <Input>
-                                    {Используйте информацию из нашего прошлого разговора как входные данные для вашего
-                                    процесса}
-                                    </Input>
-                                </xmp>
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">Выходим из всех ситуаций с максимальным профитом.
-                        </p>
                     </div>
                 </div>
 <div data-bmc-id="BMC-0045"
@@ -1568,38 +1180,6 @@
                         <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0047"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">Строгий психиатр</h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0047-p-44d4a7-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0047-p-44d4a7-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                <xmp>I want you to act as an experienced psychiatrist with 25 years of practice. Please
-                                    evaluate me with the same honesty, rigor, and clinical neutrality that you would use
-                                    with a real patient. Do not try to reassure me, comfort me, or say what you think I
-                                    want to hear—your role is not to please me. Instead, give me a candid,
-                                    evidence-based analysis of what you observe... [cite: 91]</xmp>
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">Промпт для получения беспристрастного анализа
-                            текстового описания себя, своих мыслей и поведения без утешений и &quot;сглаживания
-                            углов&quot;. Имитирует роль опытного психиатра.</p>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0048"
                     class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -1662,42 +1242,6 @@
                         <p class="text-gray-500 text-xs mt-3 italic">Помогает принять сложное решение, анализируя два
                             варианта. Составляет списки плюсов и минусов, выявляет скрытые риски и дает рекомендацию на
                             основе времени, затрат и долгосрочной выгоды.</p>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0050"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">Название: Тренер по переговорам...</h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0050-p-44da54-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0050-p-44da54-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                <xmp>
-                                    <Role> You are an expert negotiation coach... </Role>
-                                    <Context> The user seeks to improve their negotiation skills... </Context>
-                                    <Instructions> 1. First, gather information about the user's specific negotiation
-                                        context... 2. Provide relevant negotiation frameworks... 3. Break down complex
-                                        negotiation strategies... </Instructions>
-                                    <Constraints> - Maintain focus on professional and ethical negotiation tactics
-                                        only... </Constraints>
-                                    <Output_Format> 1. Framework Analysis: ... 2. Strategy Development: ...
-                                    </Output_Format>... [cite: 57]
-                                </xmp>
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
                     </div>
                 </div>
 <div data-bmc-id="BMC-0051"
@@ -1787,58 +1331,6 @@
                             Gemini от Google, чтобы она думала масштабнее, глубже и давала точные ответы.</p>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0053"
-                    class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-key text-6xl text-amber-500"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI
-                                    PROMPT</span>
-                                <h3 class="text-xl font-bold text-white mt-1">Бустим качество и точность ответов ChatGPT
-                                    в ДЕСЯТКИ РАЗ — н...</h3>
-                            </div>
-                            <button onclick="copyToClipboard('bmc-0053-p-ec6601-text')"
-                                class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
-                        </div>
-                        <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div id="bmc-0053-p-ec6601-text"
-                                class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
-                                <xmp>You are a world-class physicist" or "Act as a sarcastic comedian"). This sets the
-                                    persona and expertise level right from the start.
-
-                                    **State exactly what the AI must do: Be ultra-specific about the task (e.g.,
-                                    "Analyze this data and predict trends" instead of "Tell me about this"). No
-                                    ambiguity – spell out the action verbs.
-
-                                    **Provide relevant background & constraints: Give context, limits, or examples
-                                    (e.g., "Use only data from 2020-2026, avoid jargon, keep response under 500 words").
-                                    This prevents off-track responses and tailors the output.
-
-                                    **Specify how the AI should think: Guide the reasoning process (e.g., "Think
-                                    step-by-step, consider pros/cons, then conclude"). Chain-of-thought prompting on
-                                    steroids!
-
-                                    **Define what the final output must look like: Describe the format (e.g., "Output as
-                                    a bulleted list with bold headings, include sources"). Makes it easy to scan and
-                                    use.
-
-                                    **Lock in rules, limits, and stop conditions: Add safeguards (e.g., "Do not generate
-                                    illegal content, stop if uncertain, always cite facts"). Keeps things ethical and
-                                    focused.
-
-                                    Сохраняем себе.
-
-                                    👍 Бэкдор</xmp>
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-xs mt-3 italic">System Prompt (Auto-detected)</p>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0054" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
             <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fas fa-key text-6xl text-amber-500"></i>
@@ -1857,26 +1349,6 @@
                     <div id="bmc-0054-p-717dcc-text" class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar"><xmp>Представьте, что три разных эксперта отвечают на этот вопрос. Каждый из экспертов запишет 1 шаг своего мышления, а затем поделятся им с группой. Затем все эксперты переходят к следующему шагу и т.д. Если кто-то из экспертов понимает, что он ошибается на каком-то шаге, он выходит.</xmp></div>
                 </div>
                 <p class="text-gray-500 text-xs mt-3 italic">Метод решения задач с помощью нескольких экспертов, которые обсуждают и спорят, чтобы найти лучшее решение.</p>
-            </div>
-        </div>
-<div data-bmc-id="BMC-0055" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
-            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                <i class="fas fa-key text-6xl text-amber-500"></i>
-            </div>
-            <div class="relative z-10">
-                <div class="flex justify-between items-center mb-4">
-                    <div>
-                        <span class="text-[9px] font-black text-amber-400 tracking-widest uppercase">AI PROMPT</span>
-                        <h3 class="text-xl font-bold text-white mt-1">Красочные промпты к 8 марта</h3>
-                    </div>
-                    <button onclick="copyToClipboard('bmc-0055-p-c6dedb-text')" class="bg-white/5 hover:bg-amber-500/20 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                </div>
-                <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                    <div id="bmc-0055-p-c6dedb-text" class="text-xs text-gray-300 font-mono leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar"><xmp>Подборка красочных промптов к 8 марта для создания фотопортретов в стиле luxury fashion и современного вальентайн-эстетики.</xmp></div>
-                </div>
-                <p class="text-gray-500 text-xs mt-3 italic">Создание фотопортретов в стиле luxury fashion и современного вальентайн-эстетики.</p>
             </div>
         </div>
 <div data-bmc-id="BMC-0056" class="glass-card p-8 rounded-[2rem] border-l-4 border-amber-500 mb-6 reveal active relative overflow-hidden group">
@@ -2374,51 +1846,10 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0068"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">YouLearn AI</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сайт для обучения с помощью ИИ</p>
-                            <a href="https://app.youlearn.ai/ru" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0069"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">ChatSlide.ai</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Платформа для автоматизации создания
-                                профессиональных презентаций и контента с помощью ИИ</p>
-                            <a href="https://app.chatslide.ai/dashboard" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<div class="glass-card" data-bmc-id="BMC-0068" data-favorite-seed="YouLearn AI
+https://app.youlearn.ai/ru"><h3>YouLearn — обучение по своим материалам</h3><p>Учебные PDF, видео и записи лекций можно использовать для конспектов, вопросов по материалу и тренировочных тестов. Официальная страница описывает объяснения ответов и отслеживание прогресса.</p><a href="https://www.youlearn.ai/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://app.youlearn.ai/start" target="_blank" rel="noopener noreferrer">Источник</a></div>
+<div class="glass-card" data-bmc-id="BMC-0069" data-favorite-seed="ChatSlide.ai
+https://app.chatslide.ai/dashboard"><h3>ChatSlide — слайды из документов и заметок</h3><p>Помогает превратить тему, заметки или документы в презентацию. Публичная страница конвертера объясняет перенос PDF в PPTX и ограничения редактирования текста, сканов и диаграмм.</p><a href="https://www.chatslide.ai/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://www.chatslide.ai/tools/convert-pdf-to-powerpoint" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div data-bmc-id="BMC-0070"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -2435,76 +1866,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                             <p class="text-sm text-gray-400 leading-relaxed mb-4">Система специализированных AI-агентов
                                 для создания документов, слайдов, таблиц, подкастов и веб-страниц</p>
                             <a href="https://skywork.ai/home" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0071"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Canva Design</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Профессиональное создание през для
-                                демонстрации</p>
-                            <a href="https://www.canva.com/design/DAGy18hjs-k/WJKONi0nYyd3hW3ZJeN4ng/edit"
-                                target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0072"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Google AI Course</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Гигантский бесплатный курс Google по
-                                ИИ для новичков</p>
-                            <a href="https://www.cloudskillsboost.google/paths/118" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0073"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">LLM Конспект</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Полный конспект по LLM на русском
-                                языке</p>
-                            <a href="https://t.me/data_secrets_bot?start=ref_esxuhzlu" target="_blank"
                                 class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
                                 Открыть ресурс <i
                                     class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
@@ -2628,29 +1989,8 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0079"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Scite.ai</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис для подбора цитат из научных
-                                работ для курсовых и дипломов</p>
-                            <a href="https://scite.ai/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<div class="glass-card" data-bmc-id="BMC-0079" data-favorite-seed="Scite.ai
+https://scite.ai/"><h3>Scite — проверка контекста научных цитирований</h3><p>Показывает фрагменты последующих цитирований и различает поддержку, противопоставление и упоминание работы. Полезен для сравнения научных выводов и проверки списка литературы.</p><a href="https://scite.ai/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://scite.ai/features" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div data-bmc-id="BMC-0080"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -2973,31 +2313,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0094"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
-                            <i class="fas fa-graduation-cap text-indigo-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Sam Altman&#x27;s AI
-                                    Prism</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сэм Альтман выпустил ИИ Prism для
-                                курсовых, который ускоряет научную работу, предоставляя совместное LaTeX-пространство и
-                                автоматизируя поиск литературы и редактирование.</p>
-                            <a href="https://prism.openai.com/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0095"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -3254,19 +2569,8 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     </div>
-<div data-bmc-id="BMC-0111" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">NotebookLM — учебные материалы</h3>
-                    <span class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис работы с источниками и учебными материалами; ссылка из сообщения о библиотеке учебников.</p>
-                <a href="https://notebook.google.com/" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
+<div class="glass-card" data-bmc-id="BMC-0111" data-favorite-seed="NotebookLM — учебные материалы
+https://notebook.google.com/"><h3>Gemini Notebook (ранее NotebookLM) — работа с источниками</h3><p>Позволяет собрать материалы, задавать вопросы по выбранным источникам и переходить из ответа к цитируемому фрагменту. Подходит для разбора учебных материалов и проверки основания выводов.</p><a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://support.google.com/gemininotebook/" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div data-bmc-id="BMC-0112" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
@@ -3290,19 +2594,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed mb-4">Коллекция навыков для агентов, включая обучение через вопросы.</p>
                 <a href="https://github.com/janestreet/agent_skills" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
-<div data-bmc-id="BMC-0114" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20"><i class="fas fa-graduation-cap text-indigo-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">ШАД — применение методов ML</h3>
-                    <span class="text-[9px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded uppercase tracking-wider">study</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Лекция о проверке условий исследований и переносе методов в продукты.</p>
-                <a href="https://youtu.be/ONmgDCCsmOY" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-indigo-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
             </div>
         </div>
     </div>
@@ -3336,10 +2627,9 @@ With these guidelines in mind, I would like you to transform yourself into a pro
 <div class="glass-card" data-bmc-id="BMC-0220"><h3>Anthropic Academy</h3><p>Учебные курсы оценивать по программе и упражнениям; количество лекций и обещания замены обучения — рекламные утверждения.</p><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <div class="glass-card" data-bmc-id="BMC-0221"><h3>Large Language Model Course</h3><p>Пути обучения базовым знаниям, обучению моделей и инженерии LLM. Выбирать раздел по цели пользователя.</p><a href="https://github.com/mlabonne/llm-course" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <div class="glass-card" data-bmc-id="BMC-0222"><h3>OwnYourCode</h3><p>Практика объяснения сгенерированного кода и проверки понимания; не навязывать экзамены при запросе просто исправить ошибку.</p><a href="https://github.com/DanielPodolsky/ownyourcode" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
-<div class="glass-card" data-bmc-id="BMC-0225"><h3>Bohrium</h3><p>Платформа поиска и работы с исследованиями. Проверять фактическую цитату и метод статьи, а не доверять количеству документов.</p><a href="https://www.bohrium.com/" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
 <div class="glass-card" data-bmc-id="BMC-0226"><h3>Summarize: публикация об извлечении видео и слайдов</h3><p>Конспект видео зависит от доступного транскрипта и кадров; пересказ не означает просмотр исходного ролика.</p><a href="https://t.me/s/naebnet/14677" target="_blank" rel="noopener noreferrer">Открыть источник</a> <a href="https://github.com/steipete/summarize" target="_blank" rel="noopener noreferrer">Открыть источник</a></div>
-<div class="glass-card" data-bmc-id="BMC-0228"><h3>Шпаргалка 40 методов NumPy: отсутствующее вложение</h3><p>В выгрузке есть заголовок и канал, но нет изображения со списком. Содержание 40 методов не восстанавливается догадкой.</p></div>
-<div class="glass-card" data-bmc-id="BMC-0230"><h3>Цифровой университет Сбера: заявление об ускорении обучения</h3><p>Персональный учебный путь и симуляции — идеи для пилота; ускорение в десять раз остаётся заявлением, пока не изучены условия измерения.</p></div>
+<div class="glass-card" data-bmc-id="BMC-0228" data-favorite-seed="Шпаргалка 40 методов NumPy: отсутствующее вложение
+"><h3>NumPy — работа с массивами</h3><p>Официальное руководство по созданию массивов, изменению их формы, вычислениям по осям и broadcasting. Подойдёт для разбора примеров и проверки собственного кода.</p><a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://numpy.org/doc/stable/reference/generated/numpy.array.html" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://numpy.org/doc/stable/reference/generated/numpy.reshape.html" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://numpy.org/doc/stable/reference/generated/numpy.sum.html" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://numpy.org/doc/stable/reference/generated/numpy.broadcast_arrays.html" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <!-- INSERT_STUDY_HERE -->
 </section>
 <section id="prog" data-category="prog">
@@ -3392,29 +2682,8 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0119"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                            <i class="fas fa-flask text-emerald-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Lovable Dev Platform</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded uppercase tracking-wider">dev</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Платформа для создания приложений без
-                                кодирования, экономящая месяцы на разработке</p>
-                            <a href="https://lovable.dev/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<div class="glass-card" data-bmc-id="BMC-0119" data-favorite-seed="Lovable Dev Platform
+https://lovable.dev/"><h3>Lovable — прототип сайта из описания</h3><p>Помогает собрать первый вариант сайта, проверить его в preview и дорабатывать небольшими изменениями. Официальный Quick start включает проверку кнопок, интерактивных элементов и мобильного вида.</p><a href="https://lovable.dev/" target="_blank" rel="noopener noreferrer">Источник</a> <a href="https://docs.lovable.dev/introduction/getting-started" target="_blank" rel="noopener noreferrer">Источник</a></div>
 <div data-bmc-id="BMC-0120"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -3431,30 +2700,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                             <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис HeroUI для моментального
                                 создания десктопных и мобильных программ</p>
                             <a href="https://heroui.chat/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0121"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                            <i class="fas fa-flask text-emerald-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Neuron Database Builder
-                                </h3>
-                                <span
-                                    class="text-[9px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded uppercase tracking-wider">dev</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Нейронная сеть для создания базы
-                                данных из одного промпта</p>
-                            <a href="https://database.build/" target="_blank"
                                 class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">
                                 Открыть ресурс <i
                                     class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
@@ -3503,29 +2748,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                             <p class="text-sm text-gray-400 leading-relaxed mb-4">Инструмент для мгновенного создания
                                 прототипов и генерации кода для дизайнеров</p>
                             <a href="https://onlook.com/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0124"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                            <i class="fas fa-flask text-emerald-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">GigaCode Agent</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded uppercase tracking-wider">dev</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Автоматический анализ и оптимизация
-                                кода с помощью ИИ</p>
-                            <a href="https://gitverse.ru/gigacode-agent" target="_blank"
                                 class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">
                                 Открыть ресурс <i
                                     class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
@@ -3881,19 +3103,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
             </div>
         </div>
     <div class="related-links"><a href="https://clipchamp.com/en/" target="_blank">Подтверждённый источник</a></div></div>
-<div data-bmc-id="BMC-0140" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Обширный бесплатный список API</h3>
-                    <span class="text-[9px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded uppercase tracking-wider">dev</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Список бесплатных API от ведущих компаний для интеграции сервисов в проекты и ускорения их развития.</p>
-                <a href="https://web.archive.org/web/20250304005359/https://github.com/cheahjs/free-llm-api-resources" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">Историческая копия <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    <p class="historical-note">Архивная копия. Работа сервиса сегодня не подтверждена.</p></div>
 <div data-bmc-id="BMC-0141" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
@@ -4008,19 +3217,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed mb-4">Адрес руководства Anthropic, сохранённый в сообщении; название версии в исходной публикации требует проверки.</p>
                 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
-<div data-bmc-id="BMC-0150" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/20"><i class="fas fa-flask text-emerald-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">CL4R1T4S — опубликованный промпт Claude</h3>
-                    <span class="text-[9px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded uppercase tracking-wider">dev</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Неофициальный материал из сохранённого сообщения; не подтверждён как подлинный системный промпт.</p>
-                <a href="http://github.com/elder-plinius/CL4R1T4S/blob/main/ANTHROPIC/CLAUDE-WEB-APP-FABLE-5.2.md" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-emerald-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
             </div>
         </div>
     </div>
@@ -4153,27 +3349,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                                 class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-green-400 transition-colors group">
                                 Открыть страницу <i class="fas fa-download group-hover:translate-y-1 transition-transform"></i>
                             </a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0160"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center shrink-0 border border-green-500/20">
-                            <i class="fas fa-mobile-screen text-green-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">SpeedTop VPN</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-green-500 text-black px-2 py-0.5 rounded uppercase tracking-wider">Android</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Хороший рабочий VPN со средней
-                                скоростью. Модифицированная версия с снятыми ограничениями и вырезанной рекламой.</p>
-                            <a href="https://t.me/EasyAPK/34242" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-green-400 transition-colors group">Открыть страницу
-                                <i class="fas fa-download group-hover:translate-y-1 transition-transform"></i></a>
                         </div>
                     </div>
                 </div>
@@ -4653,31 +3828,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 <div class="related-links"><a href="https://geospy.ai/" target="_blank">Подтверждённый источник</a></div></div>
-<div data-bmc-id="BMC-0185"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20">
-                            <i class="fas fa-eye text-red-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Exploiting AI Models with
-                                    a Backdoor Prompt</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-red-500/20 text-red-300 px-2 py-1 rounded uppercase tracking-wider">osint</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Энтузиаст ИИ нашел способ полностью
-                                убрать цензуру в редакторе кода Windsurf, используя специальный промпт. Промпт можно
-                                применить в любой нейронной сети.</p>
-                            <a href="https://t.me/whackdoor/17400" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-red-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0186"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -4732,67 +3882,6 @@ With these guidelines in mind, I would like you to transform yourself into a pro
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0188"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20">
-                            <i class="fas fa-eye text-red-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Автоматизация задач с
-                                    локальными ИИ-агентами</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-red-500/20 text-red-300 px-2 py-1 rounded uppercase tracking-wider">osint</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Инструмент для автоматизации всех
-                                задач на вашем компьютере с помощью локальных ИИ-агентов без необходимости регистрации
-                                или подписки. Важно отметить, что упоминание бэкдора может указывать на потенциальные
-                                риски безопасности.</p>
-                            <a href="https://github.com/accomplish-ai/accomplish" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-red-400 transition-colors group">OPEN
-                                RESOURCE <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-                        </div>
-                    </div>
-                <div class="related-links"><a href="https://github.com/accomplish-ai/coworker" target="_blank">Подтверждённый источник</a></div></div>
-<div data-bmc-id="BMC-0189"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20">
-                            <i class="fas fa-eye text-red-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Лучший программный центр
-                                    кряков приложений</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-red-500/20 text-red-300 px-2 py-1 rounded uppercase tracking-wider">osint</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сайт, предлагающий крякнутые версии
-                                приложений для бесплатного использования.</p>
-                            <a href="https://cracksurl.com/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-red-400 transition-colors group">OPEN
-                                RESOURCE <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-                        </div>
-                    </div>
-                </div>
-<div data-bmc-id="BMC-0190" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20"><i class="fas fa-eye text-red-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Apple Accidentally Leaks Prompts for Claude</h3>
-                    <span class="text-[9px] font-bold bg-red-500/20 text-red-300 px-2 py-1 rounded uppercase tracking-wider">osint</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">A developer on Twitter discovered that Apple accidentally made their prompts for Claude publicly accessible. These prompts include rules and limitations for writing code. Although the files were quickly removed, screenshots of the instructions remain available.</p>
-                <a href="https://x.com/aaronp613/status/2049986504617820551?s=46&amp;t=bhrf1PJh66TKhFjugwVf8w" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-red-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
 <div data-bmc-id="BMC-0191" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20"><i class="fas fa-eye text-red-400 text-lg"></i></div>
@@ -4834,32 +3923,6 @@ My goals: [insert goals].
 1. Break them into 3-5 main focus areas for the week.
 2. Suggest 2-3 tasks per area, spread across Mon–Fri.
 3. Add 1 buffer block each day for unexpected tasks.</pre></div><button type="button" onclick="copyToClipboard('bmc-0192-weekly-plan-text')">Копировать</button></div>
-<div data-bmc-id="BMC-0193"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-yellow-500/10 flex items-center justify-center shrink-0 border border-yellow-500/20">
-                            <i class="fas fa-lightbulb text-yellow-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">1000 Failed Startup Ideas
-                                </h3>
-                                <span
-                                    class="text-[9px] font-bold bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded uppercase tracking-wider">ideas</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сайт с почти 1000 идеями неудачных
-                                стартапов, где можно узнать причины их провала, затраты и ошибки создателей. Каждая идея
-                                имеет оценки потенциала и сложности запуска аналогичного проекта. В подборку входит даже
-                                легендарный Theranos.</p>
-                            <a href="https://www.loot-drop.io/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-yellow-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0194"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -4884,31 +3947,6 @@ My goals: [insert goals].
                         </div>
                     </div>
                 <p>Адрес проекта или публикации восстановлен по первоисточнику.</p></div>
-<div data-bmc-id="BMC-0195"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-yellow-500/10 flex items-center justify-center shrink-0 border border-yellow-500/20">
-                            <i class="fas fa-lightbulb text-yellow-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Аудит безопасности от
-                                    AI...</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded uppercase tracking-wider">ideas</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Аудит безопасности от AI
-
-                                HackerAI — приложение, которое находит уязвимости в коде и на сайтах без п...</p>
-                            <a href="https://hackerai.co/download" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-yellow-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0196"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -4962,29 +4000,6 @@ My goals: [insert goals].
 <!-- INSERT_IDEAS_HERE -->
 </section>
 <section id="fun" data-category="fun">
-<div data-bmc-id="BMC-0198"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20">
-                            <i class="fas fa-gamepad text-pink-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Movie Search Service</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-pink-500/20 text-pink-300 px-2 py-1 rounded uppercase tracking-wider">fun</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сервис для поиска фильмов по цитатам,
-                                кадрам или ключевым словам</p>
-                            <a href="https://shotdeck.com/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-pink-400 transition-colors group">
-                                Открыть ресурс <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0199"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -5008,30 +4023,6 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0200"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20">
-                            <i class="fas fa-gamepad text-pink-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Why Is My Wife Yelling at
-                                    Me</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-pink-500/20 text-pink-300 px-2 py-1 rounded uppercase tracking-wider">fun</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Сайт, который объясняет, почему ваша
-                                жена кричит на вас</p>
-                            <a href="https://web.archive.org/web/20250512221549/https://www.whymywifeyell.com/" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-pink-400 transition-colors group">
-                                Историческая копия <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </div>
-                <p class="historical-note">Архивная копия. Работа сервиса сегодня не подтверждена.</p></div>
 <div data-bmc-id="BMC-0201"
                     class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
                     <div class="flex items-start gap-4">
@@ -5078,30 +4069,6 @@ My goals: [insert goals].
                         </div>
                     </div>
                 </div>
-<div data-bmc-id="BMC-0203"
-                    class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20">
-                            <i class="fas fa-gamepad text-pink-400 text-lg"></i>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Превращаем похудение в
-                                    игру</h3>
-                                <span
-                                    class="text-[9px] font-bold bg-pink-500/20 text-pink-300 px-2 py-1 rounded uppercase tracking-wider">fun</span>
-                            </div>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">История о том, как один человек
-                                превратил диету в RPG-игру, чтобы успешно сбросить вес. Советы по внедрению подобной
-                                системы для себя.</p>
-                            <a href="https://rpgreal.ru/welcome" target="_blank"
-                                class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-pink-400 transition-colors group">OPEN
-                                RESOURCE <i
-                                    class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-                        </div>
-                    </div>
-                </div>
 <div data-bmc-id="BMC-0204" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
@@ -5141,20 +4108,6 @@ My goals: [insert goals].
             </div>
         </div>
     </div>
-<div data-bmc-id="BMC-0207" class="glass-card p-8 rounded-[2rem] hover:bg-white/5 transition-all duration-300 reveal active border-t border-white/5 mb-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/20"><i class="fas fa-gamepad text-pink-400 text-lg"></i></div>
-            <div class="flex-1">
-                <div class="flex justify-between items-start">
-                    <h3 class="text-lg font-bold text-gray-100 leading-tight mb-2">Шуточные промпты о портировании GTA</h3>
-                    <span class="text-[9px] font-bold bg-pink-500/20 text-pink-300 px-2 py-1 rounded uppercase tracking-wider">fun</span>
-                </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-4">Сохранённая публикация из X; шуточный материал, а не инструкция по взлому игр.</p>
-                <a href="https://x.com/chasmmmmmmmmmmm/status/2125174939045277711?t=eJuqsr_nNdObrxoXxFmiMw&amp;s=19" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-pink-400 transition-colors group">Открыть ресурс <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></a>
-            </div>
-        </div>
-    </div>
-<div class="glass-card" data-bmc-id="BMC-0229"><h3>Объявление о Геминидах</h3><p>Сезонная новость, не улучшение Codex. Дата и интенсивность требуют отдельного астрономического источника при актуальном вопросе.</p></div>
 <!-- INSERT_FUN_HERE -->
 </section>
 <section id="shop" data-category="shop">
