@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: bookmarkcore-bot
+    runtime: python
+    plan: starter
+    region: frankfurt
+    branch: bot-runtime
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -u main.py
+    healthCheckPath: /healthz
+    maxShutdownDelaySeconds: 60
+    disk:
+      name: bookmarkcore-queue
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_HEALTH_HOST
+        value: 0.0.0.0
+      - key: BOT_STATE_DIR
+        value: /var/data
+      - key: BOT_REQUIRE_MOUNT
+        value: "1"
+      - key: BOT_STORE_SNAPSHOTS
+        value: "0"
+      - key: REPO_NAME
+        value: YgalaxyY/GalaxyOS_BookMarkCore
+      - key: REPO_BRANCH
+        value: main
+      - key: FILE_PATH
+        value: index.html
+      - key: TG_TOKEN
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false

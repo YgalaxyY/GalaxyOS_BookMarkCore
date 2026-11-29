@@ -1,30 +1,34 @@
 import os
+import argparse
 import json
 import uuid
-import sys
 import re
 import asyncio
-import base64
 import html
-import time
 import ast
-import gc
 import logging
+from pathlib import Path
+from time import monotonic
 from urllib.parse import urlparse, urlunparse, parse_qs, urlencode
 from aiohttp import web
 from github import Github, Auth
 from huggingface_hub import InferenceClient
 from aiogram import Bot, Dispatcher, types, F
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.filters import StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.fsm.storage.memory import MemoryStorage, SimpleEventIsolation
 from aiogram.enums import ParseMode
 from aiogram.exceptions import TelegramBadRequest
+from aiogram.methods import GetUpdates
 from dotenv import load_dotenv
+from catalog_parser import parse_catalog
+from curation_queue import CurationQueue, extract_candidates
+from curation_worker import LinkCurator, read_with_models
 
 # --- 1. НАСТРОЙКИ И ОКРУЖЕНИЕ ---
-load_dotenv()
+load_dotenv(Path(__file__).with_name(".env"))
 
 logging.basicConfig(
     level=logging.INFO,
@@ -35,54 +39,51 @@ logger = logging.getLogger(__name__)
 TG_TOKEN = os.getenv("TG_TOKEN")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 HF_TOKEN = os.getenv("HF_TOKEN")
-ADMIN_ID = int(os.getenv("ADMIN_ID", 0)) 
-REPO_NAME = "YgalaxyY/BookMarkCore"
-FILE_PATH = "index.html"
+REPO_NAME = os.getenv("REPO_NAME", "").strip()
+REPO_BRANCH = os.getenv("REPO_BRANCH", "main").strip()
+FILE_PATH = os.getenv("FILE_PATH", "index.html").strip()
 
 # Каскад моделей
-AI_MODELS_QUEUE = [
+DEFAULT_MODELS = [
     "Qwen/Qwen2.5-72B-Instruct",
     "meta-llama/Llama-3.3-70B-Instruct",
     "meta-llama/Meta-Llama-3.1-8B-Instruct",
     "mistralai/Mistral-Nemo-Instruct-2407"
 ]
-
-if not all([TG_TOKEN, GITHUB_TOKEN, HF_TOKEN]):
-    logger.warning("Tokens missing via .env (Check Render Environment)")
+AI_MODELS_QUEUE = [name.strip() for name in os.getenv("HF_MODELS", "").split(",") if name.strip()] or DEFAULT_MODELS
 
 class ToolForm(StatesGroup):
     wait_link = State()
     confirm_duplicate = State()
     select_category = State()
 
-bot = Bot(token=TG_TOKEN)
-dp = Dispatcher(storage=MemoryStorage())
-auth = Auth.Token(GITHUB_TOKEN)
-gh = Github(auth=auth)
+dp = Dispatcher(storage=MemoryStorage(), events_isolation=SimpleEventIsolation())
 
-# --- МИДЛВАРЬ: ПРОВЕРКА НА АДМИНА ---
+
 @dp.message.outer_middleware()
-async def admin_middleware(handler, event: types.Message, data: dict):
-    if ADMIN_ID and event.from_user.id != ADMIN_ID:
-        logger.warning(f"Unauthorized access from: {event.from_user.id}")
-        await event.answer("🚫 Доступ запрещен. Я подчиняюсь только своему создателю.")
-        return 
+@dp.callback_query.outer_middleware()
+async def admin_middleware(handler, event, data):
+    chat = event.chat if isinstance(event, types.Message) else getattr(event.message, "chat", None)
+    if not chat or chat.type != "private" or not event.from_user or event.from_user.id != data["admin_id"]:
+        return
     return await handler(event, data)
 
 
 # --- 2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И РАБОТА С БАЗОЙ ---
 
 def extract_url_from_text(text):
-    urls = re.findall(r'(https?://[^\s<>")\]]+|www\.[^\s<>")\]]+)', text)
-    clean_urls = []
-    for u in urls:
-        u = u.rstrip(').,;]')
-        if "t.me" in u or "telegram.me" in u:
-            if re.search(r'\/[\w_]+\/\d+', u):
-                clean_urls.append(u)
-            continue
-        clean_urls.append(u)
-    return clean_urls[0] if clean_urls else "MISSING"
+    links = []
+    for value in re.findall(r'(?:https?://|www\.)[^\s<>"\]]+', text, re.IGNORECASE):
+        value = value.rstrip(".,;!?")
+        while value.endswith(")") and value.count(")") > value.count("("):
+            value = value[:-1]
+        url = resource_url(value)
+        if url != "#":
+            links.append(url)
+    for url in links:
+        if urlparse(url).hostname not in {"t.me", "telegram.me", "www.t.me", "www.telegram.me"}:
+            return url
+    return next((url for url in links if re.search(r"/\d+/?$", urlparse(url).path)), "MISSING")
 
 def clean_and_parse_json(raw_response):
     text = raw_response.strip()
@@ -103,47 +104,55 @@ def clean_and_parse_json(raw_response):
     try: return ast.literal_eval(text)
     except Exception: return None
 
-def normalize_url(url):
-    if url in ["MISSING", "#", ""]: return url
-    parsed = urlparse(url)
-    query = parse_qs(parsed.query)
-    clean_query = {k: v for k, v in query.items() if not k.startswith('utm_')}
-    parsed = parsed._replace(query=urlencode(clean_query, doseq=True))
-    return urlunparse(parsed).rstrip('/')
+def resource_url(url):
+    if not isinstance(url, str):
+        return "#"
+    url = url.strip()
+    if url.lower().startswith("www."):
+        url = "https://" + url
+    if any(char.isspace() or ord(char) < 32 for char in url) or "\\" in url:
+        return "#"
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme in {"http", "https"} and parsed.hostname and parsed.username is None:
+            return url
+    except ValueError:
+        pass
+    return "#"
 
-def fetch_db_context():
+
+def normalize_url(url):
+    url = resource_url(url)
+    if url == "#":
+        return url
+    parsed = urlparse(url)
+    query = parse_qs(parsed.query, keep_blank_values=True)
+    clean_query = {k: v for k, v in query.items() if not k.lower().startswith("utm_")}
+    return urlunparse(parsed._replace(
+        netloc=parsed.netloc.lower(), path=parsed.path.rstrip("/"),
+        query=urlencode(sorted(clean_query.items()), doseq=True), fragment="",
+    ))
+
+def fetch_db_context(github):
     """
     Скачивает сайт с GitHub и превращает его в текстовую базу знаний для ИИ.
     """
     try:
-        repo = gh.get_repo(REPO_NAME)
-        contents = repo.get_contents(FILE_PATH, ref="main")
+        repo = github.get_repo(REPO_NAME)
+        contents = repo.get_contents(FILE_PATH, ref=REPO_BRANCH)
         html_content = contents.decoded_content.decode("utf-8")
         
-        card_blocks = html_content.split('class="glass-card')[1:]
         db_items = []
-        
-        for block in card_blocks:
-            title_match = re.search(r'<h3[^>]*>(.*?)</h3>', block)
-            desc_match = re.search(r'<p[^>]*>(.*?)</p>', block, re.DOTALL)
-            xmp_match = re.search(r'<xmp>(.*?)</xmp>', block, re.DOTALL)
-            link_match = re.search(r'<a href="([^"]+)"', block)
-            
-            if title_match:
-                title = re.sub(r'<[^>]+>', '', title_match.group(1).strip())
-                desc = re.sub(r'<[^>]+>', '', desc_match.group(1).strip()) if desc_match else ""
-                
-                extra = ""
-                if xmp_match:
-                    extra = f"\n  Текст промпта: {xmp_match.group(1).strip()}"
-                elif link_match:
-                    extra = f"\n  Ссылка: {link_match.group(1)}"
-                    
-                db_items.append(f"Название: {title}\nОписание: {desc}{extra}\n---")
-                
+        for entry in parse_catalog(html_content):
+            extra = ""
+            if entry["prompt"]:
+                extra = f"\n  Текст промпта: {entry['prompt']}"
+            elif entry["url"]:
+                extra = f"\n  Ссылка: {entry['url']}"
+            db_items.append(f"Название: {entry['title']}\nОписание: {entry['description']}{extra}\n---")
         return "\n".join(db_items) if db_items else "База данных пока пуста."
     except Exception as e:
-        logger.error(f"Error fetching DB context: {e}")
+        logger.error("GitHub catalog read failed (%s)", getattr(e, "status", type(e).__name__))
         return "Ошибка доступа к базе данных."
 
 # --- 3. МОЗГИ БОТА (ЭВРИСТИКА + ИИ) ---
@@ -265,7 +274,7 @@ async def analyze_content_full_cycle(text, status_msg: types.Message):
 def generate_card_html(data):
     s = str(data.get('section', 'ai')).lower()
     name = html.escape(str(data.get('name', 'Resource')))
-    url = str(data.get('url', '#'))
+    url = html.escape(resource_url(data.get("url")))
     desc = html.escape(str(data.get('desc', 'No description.')))
     p_body = str(data.get('prompt_body', '')).replace('</xmp>', '')
     platform = html.escape(str(data.get('platform', 'App')))
@@ -342,10 +351,10 @@ def generate_card_html(data):
 
 # --- 5. ЗАПИСЬ НА GITHUB ---
 
-def sync_push_to_github(data, force=False):
+def sync_push_to_github(github, data, force=False):
     try:
-        repo = gh.get_repo(REPO_NAME)
-        branch = "main" 
+        repo = github.get_repo(REPO_NAME)
+        branch = REPO_BRANCH
         contents = repo.get_contents(FILE_PATH, ref=branch)
         html_content = contents.decoded_content.decode("utf-8")
 
@@ -367,6 +376,7 @@ def sync_push_to_github(data, force=False):
         repo.update_file(contents.path, f"Add: {data.get('name')} [{sec_key}] via GalaxyBot", new_html, contents.sha, branch)
         return "OK"
     except Exception as e:
+        logger.error("GitHub catalog update failed (%s)", getattr(e, "status", type(e).__name__))
         return "GIT_ERROR"
 
 
@@ -374,7 +384,7 @@ def sync_push_to_github(data, force=False):
 
 # --- НОВАЯ ФИЧА: ПОИСК ПО БАЗЕ (ИСПРАВЛЕННАЯ С КАСКАДОМ И HTML) ---
 @dp.message(F.text.startswith('/ask') | F.text.startswith('?'))
-async def ask_database_handler(message: types.Message):
+async def ask_database_handler(message: types.Message, bot: Bot, github: Github):
     query = message.text.replace('/ask', '').lstrip('?').strip()
     if not query:
         await message.reply("📝 Напиши вопрос, например:\n<code>? найди нейросеть для презентаций</code>", parse_mode=ParseMode.HTML)
@@ -384,7 +394,7 @@ async def ask_database_handler(message: types.Message):
     status_msg = await message.answer("🔍 <i>Инициализация поиска по базе...</i>", parse_mode=ParseMode.HTML)
     
     # 1. Достаем базу знаний с сайта
-    db_context = await asyncio.to_thread(fetch_db_context)
+    db_context = await asyncio.to_thread(fetch_db_context, github)
     
     # 2. НОВЫЙ "ЖИВОЙ" ПРОМПТ ДЛЯ ПОИСКА (Строгий запрет Markdown, только HTML)
     system_prompt = (
@@ -447,7 +457,8 @@ async def ask_database_handler(message: types.Message):
 
 # ... (Остальные хендлеры: process_category_selection, process_duplicate_decision, manual_link_handler остаются как были) ...
 @dp.callback_query(F.data.startswith("cat_"), ToolForm.select_category)
-async def process_category_selection(callback: types.CallbackQuery, state: FSMContext):
+async def process_category_selection(callback: types.CallbackQuery, state: FSMContext, github: Github):
+    await callback.answer()
     selected_cat = callback.data.split("_")[1]
     state_data = await state.get_data()
     tool_data = state_data.get('tool_data')
@@ -457,13 +468,15 @@ async def process_category_selection(callback: types.CallbackQuery, state: FSMCo
         return
     tool_data['section'] = selected_cat
     await callback.message.edit_text(f"👌 Выбрано: **{selected_cat.upper()}**. Деплою...")
-    result = await asyncio.to_thread(sync_push_to_github, tool_data)
+    result = await asyncio.to_thread(sync_push_to_github, github, tool_data)
     if result == "OK": await callback.message.edit_text(f"✅ Добавлено в `{selected_cat.upper()}`!")
     else: await callback.message.edit_text(f"❌ Ошибка (код: {result}).")
     await state.clear()
 
+@dp.callback_query(F.data == "dup_no", ToolForm.select_category)
 @dp.callback_query(F.data.in_({"dup_yes", "dup_no"}), ToolForm.confirm_duplicate)
-async def process_duplicate_decision(callback: types.CallbackQuery, state: FSMContext):
+async def process_duplicate_decision(callback: types.CallbackQuery, state: FSMContext, github: Github):
+    await callback.answer()
     state_data = await state.get_data()
     tool_data = state_data.get('tool_data')
     if not tool_data:
@@ -475,23 +488,26 @@ async def process_duplicate_decision(callback: types.CallbackQuery, state: FSMCo
         await state.clear()
     else:
         await callback.message.edit_text("🚀 Force Push...")
-        result = await asyncio.to_thread(sync_push_to_github, tool_data, force=True)
+        result = await asyncio.to_thread(sync_push_to_github, github, tool_data, force=True)
         if result == "OK": await callback.message.edit_text(f"✅ Добавлено (Force)!")
         else: await callback.message.edit_text(f"❌ Ошибка.")
         await state.clear()
 
 @dp.message(ToolForm.wait_link)
-async def manual_link_handler(message: types.Message, state: FSMContext):
+async def manual_link_handler(message: types.Message, state: FSMContext, github: Github):
     state_data = await state.get_data()
     if 'tool_data' not in state_data:
         await message.answer("❌ Данные потеряны (Бот перезагрузился).")
         await state.clear()
         return
-    user_link = message.text.strip()
+    user_link = resource_url(message.text)
+    if user_link == "#" and (message.text or "").strip() != "#":
+        await message.answer("Пришли ссылку с http:// или https:// либо # для сохранения без ссылки.")
+        return
     tool_data = state_data['tool_data']
     tool_data['url'] = "#" if user_link == "#" else user_link
     status = await message.answer(f"🔗 Ссылка принята. Деплою **{tool_data['name']}**...")
-    result = await asyncio.to_thread(sync_push_to_github, tool_data)
+    result = await asyncio.to_thread(sync_push_to_github, github, tool_data)
     if result == "OK":
         await status.edit_text(f"✅ **{tool_data['name']}** успешно добавлен!")
         await state.clear()
@@ -507,15 +523,37 @@ async def manual_link_handler(message: types.Message, state: FSMContext):
         await status.edit_text(f"❌ Ошибка.")
         await state.clear()
 
+@dp.message(F.text.in_({"/auto_status", "/retry_links", "/start", "/help"}))
+async def curation_commands(message: types.Message, curator: LinkCurator):
+    if message.text == "/retry_links":
+        count=curator.queue.retry_review();curator.wake.set()
+        await message.answer(f"На повторную проверку поставлено: {count}.")
+    elif message.text == "/auto_status":
+        labels={"pending":"ожидают","running":"проверяются","retry":"повтор позже","published":"опубликованы","duplicate":"уже были","needs_review":"нужна перепроверка","rejected":"не публикуются","discarded":"неактуальны"}
+        counts=curator.queue.status()
+        await message.answer("Очередь ссылок:\n"+("\n".join(labels.get(k,k)+": "+str(v) for k,v in counts.items()) or "пока пуста"))
+    else:
+        await message.answer("Пришли публичную ссылку или несколько ссылок. Я прочитаю доступный текст и обновлю каталог и подходящие шаги карты. Неактуальные страницы отсеиваются, временные ошибки перепроверяются.\n/auto_status — очередь\n/retry_links — повторная проверка\n/ask вопрос — поиск в коллекции")
+
 @dp.message(StateFilter(None), F.text | F.caption)
-async def main_content_handler(message: types.Message, state: FSMContext):
+async def main_content_handler(message: types.Message, state: FSMContext, bot: Bot, github: Github, curator: LinkCurator):
     try:
         content = message.text or message.caption or ""
-        
-        if re.match(r'^https?://\S+$', content.strip()):
-            await message.reply("⚠️ Это просто ссылка. Если это дополнение к посту, то я потерял контекст. Пожалуйста, отправь пост целиком.")
+        links, blocked = extract_candidates(content, message.entities or message.caption_entities or ())
+        if links or blocked:
+            added=0;existing=0
+            for url in links:
+                item=curator.queue.add(url,message.chat.id,message.message_id)
+                if item['state'] in {'published','duplicate'}:existing+=1
+                else:added+=1
+            curator.wake.set()
+            parts=[]
+            if added:parts.append(f"Принято ссылок: {added}. Проверю публичные страницы и добавлю подходящие ресурсы в каталог и маршруты.")
+            if existing:parts.append(f"Уже обработано ранее: {existing}; повторные карточки не создаю.")
+            if blocked:parts.append("Ссылки с приватным доступом, ключами или локальными адресами на сайт не отправлены.")
+            await message.answer("\n".join(parts))
             return
-
+        
         if len(content.strip()) < 5: return
 
         await bot.send_chat_action(chat_id=message.chat.id, action="typing")
@@ -563,7 +601,7 @@ async def main_content_handler(message: types.Message, state: FSMContext):
             await status_msg.edit_text(f"🧐 <b>{name}</b> [{section.upper()}]\n💬 {bot_reply}\n⚠️ Пришли прямую ссылку на ресурс.", parse_mode=ParseMode.HTML)
         else:
             await status_msg.edit_text(f"💬 {bot_reply}\n⚙️ <i>Пушу на GitHub...</i>", parse_mode=ParseMode.HTML)
-            result = await asyncio.to_thread(sync_push_to_github, data)
+            result = await asyncio.to_thread(sync_push_to_github, github, data)
             
             if result == "OK": 
                 await status_msg.edit_text(f"✅ <b>{name}</b>\n\n💬 {bot_reply}\n<i>Успешно загружено в базу!</i>", parse_mode=ParseMode.HTML)
@@ -581,35 +619,138 @@ async def main_content_handler(message: types.Message, state: FSMContext):
                 await status_msg.edit_text("❌ Ошибка API GitHub.")
 
     except Exception as e:
-        logger.error(f"CRITICAL HANDLER ERROR: {e}")
-    finally:
-        gc.collect()
+        logger.error("Content handler failed (%s)", type(e).__name__)
+        await message.answer("Не удалось обработать сообщение. Проверь журнал бота.")
 
 # --- WEB SERVER ---
 async def health_check(request):
     return web.Response(text="Galaxy Bot is Alive!")
 
-async def start_web_server():
+class PollingSession(AiohttpSession):
+    last_poll = None
+
+    async def make_request(self, bot, method, timeout=None):
+        result = await super().make_request(bot, method, timeout=timeout)
+        if isinstance(method, GetUpdates):
+            self.last_poll = monotonic()
+        return result
+
+    async def health(self, request):
+        ready = self.last_poll is not None and monotonic() - self.last_poll < 90
+        return web.Response(text='ready' if ready else 'waiting for Telegram', status=200 if ready else 503)
+
+
+async def start_web_server(session):
     port = int(os.environ.get("PORT", 8080))
     app = web.Application()
     app.router.add_get('/', health_check)
+    app.router.add_get('/healthz', session.health)
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCPSite(runner, '0.0.0.0', port)
+    site = web.TCPSite(runner, os.environ.get('BOT_HEALTH_HOST','127.0.0.1'), port)
     await site.start()
     logger.info(f"🌍 Web server started on port {port}")
+    return runner
 
-async def main():
-    logger.info("🚀 GALAXY INTELLIGENCE BOT ONLINE")
-    await start_web_server()
-    await bot.delete_webhook(drop_pending_updates=True)
+
+def state_directory():
+    configured = os.getenv('BOT_STATE_DIR')
+    if not configured:
+        return Path(__file__).parent / '.local'
+    directory = Path(configured)
+    if not directory.is_absolute():
+        raise ValueError('BOT_STATE_DIR должен быть абсолютным путём.')
+    if os.getenv('BOT_REQUIRE_MOUNT') == '1' and not directory.is_mount():
+        raise ValueError('Постоянный диск BOT_STATE_DIR не примонтирован.')
+    return directory
+
+
+def validate_config():
+    required_values = {
+        "TG_TOKEN": TG_TOKEN, "GITHUB_TOKEN": GITHUB_TOKEN,
+        "ADMIN_ID": os.getenv("ADMIN_ID"), "REPO_NAME": REPO_NAME,
+        "REPO_BRANCH": REPO_BRANCH, "FILE_PATH": FILE_PATH,
+    }
+    missing = [name for name, value in required_values.items() if not value or not value.strip()]
+    if missing:
+        raise ValueError("Заполни в .env или переменных сервиса: " + ", ".join(missing))
     try:
-        await dp.start_polling(bot)
-    except Exception as e:
-        logger.error(f"Polling error: {e}")
+        admin_id = int(required_values["ADMIN_ID"])
+    except ValueError:
+        raise ValueError("ADMIN_ID должен быть положительным числовым Telegram ID.") from None
+    if admin_id <= 0:
+        raise ValueError("ADMIN_ID должен быть положительным числовым Telegram ID.")
+    if not re.fullmatch(r"[^/\s]+/[^/\s]+", REPO_NAME):
+        raise ValueError("REPO_NAME должен быть указан в формате владелец/репозиторий.")
+    return admin_id
+
+
+async def main(admin_id, check_only=False):
+    directory = state_directory()
+    session = PollingSession()
+    async with Bot(token=TG_TOKEN, session=session) as bot:
+        if check_only:
+            logger.info("Обязательные параметры заданы. Цель публикации: %s (%s), %s.", REPO_NAME, REPO_BRANCH, FILE_PATH)
+            return
+        with Github(auth=Auth.Token(GITHUB_TOKEN), timeout=20) as github:
+            from link_review import review_url
+            queue=CurationQueue(directory / 'link-queue.sqlite3')
+            repo=await asyncio.to_thread(github.get_repo,REPO_NAME)
+            async def model_reader(review):return await read_with_models(review,HF_TOKEN,AI_MODELS_QUEUE)
+            async def notify(job,result):
+                title=html.escape(str(result.get('title') or 'Ссылка'))
+                labels={'checked':'Добавлено в каталог и маршрут','needs_review':'Оставлено в очереди для перепроверки','duplicate':'Уже есть в коллекции','rejected':'Ссылка оставлена только в переписке','discarded':'Неактуальная ссылка отсеяна'}
+                text=labels.get(result['state'],'Проверка завершена')+': '+title
+                if result.get('id'):
+                    url='https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource='+result['id']
+                    text+='\n<a href="'+url+'">Открыть карточку</a>'
+                await bot.send_message(job['chat_id'],text,parse_mode=ParseMode.HTML,disable_web_page_preview=True)
+            from curation_queue import canonical_url
+            known_cache={'at':0,'urls':{}}
+            async def known_lookup(url):
+                if not known_cache['at'] or monotonic()-known_cache['at']>60:
+                    try:
+                        content=await asyncio.to_thread(repo.get_contents,'resource-guide.json',ref=REPO_BRANCH)
+                        records=json.loads(content.decoded_content)['resources']
+                        known_cache['urls']={canonical_url(u):r for r in records if not r.get('automated') for u in r['urls']}
+                        known_cache['at']=monotonic()
+                    except Exception:pass
+                return known_cache['urls'].get(canonical_url(url))
+            snapshots = None if os.getenv('BOT_STORE_SNAPSHOTS') == '0' else directory / 'published-snapshots'
+            curator=LinkCurator(queue,repo,REPO_BRANCH,review_url,model_reader,notify,snapshots,known_lookup)
+            await bot.delete_webhook(drop_pending_updates=False)
+            runner = await start_web_server(session)
+            try:
+                await curator.start()
+                logger.info("Telegram bot is ready")
+                # The listener advances its offset after the owner's handler writes to SQLite.
+                await dp.start_polling(bot, github=github, admin_id=admin_id, curator=curator,
+                                       close_bot_session=False, handle_as_tasks=False)
+            finally:
+                await curator.stop()
+                await runner.cleanup()
+
+
+async def run_service(admin_id):
+    delay=5
+    while True:
+        try:
+            await main(admin_id)
+            return
+        except asyncio.CancelledError:raise
+        except Exception as error:
+            logger.error('Подключение бота прервано (%s). Повтор через %s с.',type(error).__name__,delay)
+            await asyncio.sleep(delay);delay=min(120,delay*2)
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Проверить локальные настройки без запросов к API.")
+    args = parser.parse_args()
     try:
-        asyncio.run(main())
-    except (KeyboardInterrupt, SystemExit):
+        owner_id = validate_config()
+        state_directory()
+        asyncio.run(main(owner_id,True) if args.check else run_service(owner_id))
+    except ValueError as error:
+        parser.exit(2, f"{error}\n")
+    except KeyboardInterrupt:
         logger.info("Bot stopped by user")
