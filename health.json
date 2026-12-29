@@ -1,3 +1,64 @@
 {
-  "checks": {}
+  "checks": {
+    "BMC-0021": {
+      "date": "2026-12-29",
+      "url": "https://github.com/AndyMik90/Auto-Claude",
+      "state": "redirect"
+    },
+    "BMC-0025": {
+      "date": "2026-12-29",
+      "url": "https://github.com/clawdbot/clawdbot",
+      "state": "redirect"
+    },
+    "BMC-0028": {
+      "date": "2026-12-29",
+      "url": "https://consensus.app/graph/",
+      "state": "blocked"
+    },
+    "BMC-0068": {
+      "date": "2026-12-29",
+      "url": "https://www.youlearn.ai/",
+      "state": "ok"
+    },
+    "BMC-0077": {
+      "date": "2026-12-29",
+      "url": "https://elicit.com/",
+      "state": "ok"
+    },
+    "BMC-0078": {
+      "date": "2026-12-29",
+      "url": "https://consensus.app/",
+      "state": "ok"
+    },
+    "BMC-0079": {
+      "date": "2026-12-29",
+      "url": "https://scite.ai/",
+      "state": "blocked"
+    },
+    "BMC-0085": {
+      "date": "2026-12-29",
+      "url": "https://roadmap.sh/projects",
+      "state": "ok"
+    },
+    "BMC-0087": {
+      "date": "2026-12-29",
+      "url": "https://seeing-theory.brown.edu/",
+      "state": "ok"
+    },
+    "BMC-0089": {
+      "date": "2026-12-29",
+      "url": "https://github.com/stanford-oval/storm",
+      "state": "ok"
+    },
+    "BMC-0092": {
+      "date": "2026-12-29",
+      "url": "https://github.com/mshumer/OpenDeepResearcher",
+      "state": "ok"
+    },
+    "BMC-0093": {
+      "date": "2026-12-29",
+      "url": "https://github.com/firecrawl/open-researcher",
+      "state": "ok"
+    }
+  }
 }
