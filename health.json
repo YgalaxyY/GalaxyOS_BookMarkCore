@@ -59,6 +59,66 @@
       "date": "2026-12-29",
       "url": "https://github.com/firecrawl/open-researcher",
       "state": "ok"
+    },
+    "BMC-0100": {
+      "date": "2026-12-29",
+      "url": "https://github.com/DrewThomasson/ebook2audiobook",
+      "state": "ok"
+    },
+    "BMC-0105": {
+      "date": "2026-12-29",
+      "url": "https://habr.com/ru/articles/1001896/",
+      "state": "ok"
+    },
+    "BMC-0108": {
+      "date": "2026-12-29",
+      "url": "https://github.com/Omni-Scientist/OmniScientist",
+      "state": "ok"
+    },
+    "BMC-0109": {
+      "date": "2026-12-29",
+      "url": "https://github.com/HKUDS/DeepTutor",
+      "state": "ok"
+    },
+    "BMC-0110": {
+      "date": "2026-12-29",
+      "url": "https://habr.com/ru/articles/809109/",
+      "state": "ok"
+    },
+    "BMC-0113": {
+      "date": "2026-12-29",
+      "url": "https://github.com/janestreet/agent_skills",
+      "state": "ok"
+    },
+    "BMC-0118": {
+      "date": "2026-12-29",
+      "url": "https://huggingface.co/spaces/enzostvs/deepsite",
+      "state": "redirect"
+    },
+    "BMC-0123": {
+      "date": "2026-12-29",
+      "url": "https://onlook.com/",
+      "state": "redirect"
+    },
+    "BMC-0126": {
+      "date": "2026-12-29",
+      "url": "https://github.com/DeepMyst/Mysti",
+      "state": "ok"
+    },
+    "BMC-0127": {
+      "date": "2026-12-29",
+      "url": "https://github.com/bytedance/Dolphin",
+      "state": "ok"
+    },
+    "BMC-0130": {
+      "date": "2026-12-29",
+      "url": "https://github.com/cline/cline",
+      "state": "ok"
+    },
+    "BMC-0132": {
+      "date": "2026-12-29",
+      "url": "https://github.com/AI-App/OpenDevin.OpenDevin",
+      "state": "ok"
     }
   }
 }
