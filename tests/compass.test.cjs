@@ -1,5 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),bc=require('../compass.js'),c=require('../collection.json')
 const l=bc.library(c)
+test('full collection covers tools, apps, services and prompts independently of lessons',()=>{
+ assert.equal(l.rows.length,c.resources.length)
+ for(const [q,n] of [['ютуб на расте','0175'],['YouTube на Rust','0175'],['PimEyes','0191'],['сервис по распознаванию лиц','0191'],['промт для английского','0060'],['промпт для собеседования','0062']]){
+  assert.equal(bc.search(l,q).items[0]?.id,'BMC-'+n,q)
+ }
+ assert.ok(l.rows.find(x=>x.id==='BMC-0191').collections.includes('Сервисы'))
+ assert.ok(l.rows.find(x=>x.id==='BMC-0175').collections.includes('Приложения'))
+})
 test('natural language, not just exact search',()=>{
  for(const [q,id] of Object.entries({'Чем проверить стиль кода Python':'AUTO-40c2c54a4c6490e8e3','Хочу понять векторы для нейросетей':'BMC-0105','Кто цитирует статью':'BMC-0079','Как улучшить память Ауми':'BMC-0145','подготовка к техническим интервью':'BMC-0216'})){
   const r=bc.search(l,q)

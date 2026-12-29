@@ -37,7 +37,7 @@ async function build(){
  }
  const lib=bc.library(c,health)
  const byId=new Map(lib.rows.map(x=>[x.id,x]))
- const lines=['# BookmarkCore · библиотека по задачам','',
+ const lines=['# BookmarkCore · коллекция находок','',
  'Снимок каталога · '+lib.updated+' · доступно для подбора '+lib.rows.length+' из '+c.resources.length+'. Состояние ссылки и проверка содержания учитываются отдельно.',
  '', '[Карта](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/) · [Поиск](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/find.html) · [Данные и оговорки](collection.json)','',
  'Здесь приведены описания источников без личной истории. Карточка сообщает о материале, выполнение и успешность работы инструмента требуют отдельной проверки.','',
@@ -45,14 +45,14 @@ async function build(){
  for(const t of tasks){
    lines.push('- ['+clean(t.title)+'](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/?task='+t.id+') · '+t.steps.map(s=>clean(s.title)).join(' → '))
  }
- const sections={study:'Учёба и исследования',dev:'Разработка',ai:'Искусственный интеллект',prompts:'Шаблоны',prog:'Программирование',sys:'Инструменты',ideas:'Идеи',fun:'Другое'}
+ const sections={study:'Учёба и исследования',dev:'Разработка',ai:'Искусственный интеллект',prompts:'Промпты и шаблоны',osint:'Поиск и открытые источники',apk:'Мобильные приложения',prog:'Программирование',sys:'Инструменты',ideas:'Идеи',fun:'Другое'}
  for(const [code,title] of Object.entries(sections)){
-  const list=[...byId.values()].filter(x=>x.section===code&&!['gone','archived'].includes(x.state))
+  const list=[...byId.values()].filter(x=>x.section===code)
   if(!list.length)continue
   lines.push('','## '+title,'')
   for(const r of list.sort((a,b)=>b.keys.length-a.keys.length)){
-    const label=r.id+' · '+clean(r.title)
-    lines.push('- ['+label+']('+encodeURI(r.url||r.card).replace(/\(/g,'%28').replace(/\)/g,'%29')+')'+(r.keys.length?' · '+r.keys.join(', '):'')+' — '+clean(r.summary).split('. ')[0]+'.')
+    const label=r.id+' · '+clean(r.title)+(r.unconfirmed?' · требует проверки':['gone','archived'].includes(r.state)?' · архив':'')
+    lines.push('- ['+label+']('+encodeURI(r.unconfirmed||['gone','archived'].includes(r.state)?r.card:r.url||r.card).replace(/\(/g,'%28').replace(/\)/g,'%29')+')'+(r.keys.length?' · '+r.keys.join(', '):'')+' — '+clean(r.summary).split('. ')[0]+'.')
   }
  }
  fs.writeFileSync('B.md',lines.join('\n')+'\n')

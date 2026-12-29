@@ -1,6 +1,6 @@
-# BookmarkCore · библиотека по задачам
+# BookmarkCore · коллекция находок
 
-Снимок каталога · 2026-11-29 · доступно для подбора 178 из 192. Состояние ссылки и проверка содержания учитываются отдельно.
+Снимок каталога · 2026-11-29 · доступно для подбора 192 из 192. Состояние ссылки и проверка содержания учитываются отдельно.
 
 [Карта](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/) · [Поиск](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/find.html) · [Данные и оговорки](collection.json)
 
@@ -54,6 +54,7 @@
 - [BMC-0096 · Курсы NVIDIA по ИИ](https://developer.nvidia.com/join-nvidia-developer-program?ncid=pa-srch-goog-749959-Developer-Gen-Broad&_bt=719473581984&_bk=nvidia%2520deep%2520learning%2520institute&_bm=b&_bn=g&_bg=167029173822&gad_source=1&gclid=CjwKCAiAneK8BhAVEiwAoy2HYYQvJztbOahZTEScu69BncvSxIFiBBwZ4Hrz6Yyg_qDAor08IRtpohoCJ7sQAvD_BwE) — Страница программы NVIDIA для разработчиков с учебными ресурсами и курсами по ИИ.
 - [BMC-0097 · Бесплатный генератор презентаций](https://github.com/allweonedev/presentation-ai/?utm_source=https://t.me/kostylofficial) — Presentation AI создаёт презентацию через редактируемый план, выбор оформления и изображений, с заявленным экспортом в PPTX.
 - [BMC-0098 · Курсы и книги по обучению с подкреплением и глубокому обучению](https://t.me/prog_point/4817) — Подборка курсов и книг по обучению с подкреплением, от базовой постановки задачи до современных методов.
+- [BMC-0099 · Sci-Hub: Бесплатная Онлайн-Библиотека Научных Статей](https://sci-hub.ru/) — Карточка научной онлайн-библиотеки с описанием перевода статей.
 - [BMC-0100 · ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook) — ebook2audiobook превращает электронные книги в аудиокниги и предлагает проверку озвучки на пропуски и повторы.
 - [BMC-0101 · SciSpace — «Твой личный тьютор по науке»](https://scispace.com/) — SciSpace ChatPDF помогает разбирать научные PDF: объяснять фрагменты, формулы и таблицы, задавать вопросы и делать заметки.
 - [BMC-0103 · Мощный ИИ-репетитор для эффективного обучения](https://www.studley.ai/) — Studley предлагает учебные тесты, задания на воспроизведение знаний и развёрнутые ответы с обратной связью.
@@ -143,8 +144,14 @@
 - [BMC-0029 · Структура Claude Code](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0029) — Документация о том, как Claude Code использует инструкции, память и повторяющиеся рабочие процедуры.
 - [BMC-0032 · FLUX Image Klein](https://bfl.ai/models/flux-3-image-klein) — Инструмент FLUX для создания изображений по описанию с заданным расположением объектов в кадре.
 
-## Шаблоны
+## Промпты и шаблоны
 
+- [BMC-0046 · Подготовка к собеседованию — промпт](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0046) · промпт для интервью — Сценарий подготовки к собеседованию: разбор вакансии, тренировочные вопросы, репетиция ответов и переговоров.
+- [BMC-0060 · 6 промптов для изучения языка](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0060) · промпты для английского — Шесть шаблонов для изучения языка: план занятий, словарь, разговор, построение предложений, бытовые ситуации и аудирование.
+- [BMC-0061 · Фото в минифигурку LEGO](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0061) · промпт для фото — Промпт для превращения человека на фотографии в минифигурку LEGO с сохранением узнаваемых черт.
+- [BMC-0062 · Подготовка к собеседованию](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0062) · промпт для интервью — Русский шаблон подготовки к собеседованию по конкретной вакансии с вопросами и репетицией ответов.
+- [BMC-0063 · Учитель по любой теме](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0063) · промпт для учителя — Промпт для изучения темы через меню базовых и специальных разделов с постепенным углублением.
+- [BMC-0065 · 10 промптов для изучения языка](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0065) · промпты для английского — Десять шаблонов языковой практики, включая диалоги, грамматику, письмо, карточки и отслеживание прогресса.
 - [BMC-0033 · Продвинутые промпты для AI](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0033) — Шаблон промпта для разбора вопроса через факторы, связи и итоговый вывод.
 - [BMC-0034 · ChatGPT Переключатели](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0034) — Три формулировки для смены темы и рассмотрения вопроса с другой экспертной позиции.
 - [BMC-0035 · Futuristic Logo Generation Prompt](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0035) — Промпт для футуристического логотипа с заданными названием компании, цветом, стеклянным материалом и композицией.
@@ -155,7 +162,6 @@
 - [BMC-0042 · Master of Negotiation in ONE Prompt](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0042) — Промпт для тренировки переговоров: разбирает ситуацию, возможные альтернативы и сценарий разговора, затем предлагает обратную связь.
 - [BMC-0043 · Cognitive Bias Detection](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0043) — Шаблон разбора возможных когнитивных искажений на примере конкретной ситуации.
 - [BMC-0045 · Личный советник — промпт](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0045) — Промпт для личного советника, который предлагает разобрать причины проблемы, выбрать шаги и получить практическое задание.
-- [BMC-0046 · Подготовка к собеседованию — промпт](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0046) — Сценарий подготовки к собеседованию: разбор вакансии, тренировочные вопросы, репетиция ответов и переговоров.
 - [BMC-0048 · Brain Dump and Planning](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0048) — Промпт превращает разрозненные мысли и заметки в группы задач и три приоритета.
 - [BMC-0049 · Decision Making Assistant](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0049) — Шаблон для сравнения двух вариантов по плюсам, минусам, рискам, затратам времени и денег.
 - [BMC-0051 · Rules for Honesty and Transparency](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0051) — Промпт предлагает отделять проверенные факты от выводов и прямо отмечать отсутствие проверки.
@@ -165,15 +171,29 @@
 - [BMC-0057 · Создание стилизованной технической инфографики](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0057) — Промпт для технической инфографики с разрезом объекта, компонентами, материалами и размерами.
 - [BMC-0058 · AI-Powered Prompt Rewriter](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0058) — Шаблон улучшения запроса к ИИ: уточняет цель, контекст и формат, убирает наводящие формулировки.
 - [BMC-0059 · Промт для структурирования и развития идеи](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0059) — Промпт помогает развернуть идею в описание аудитории, форматов, рисков, ресурсов и первого эксперимента.
-- [BMC-0060 · 6 промптов для изучения языка](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0060) — Шесть шаблонов для изучения языка: план занятий, словарь, разговор, построение предложений, бытовые ситуации и аудирование.
-- [BMC-0061 · Фото в минифигурку LEGO](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0061) — Промпт для превращения человека на фотографии в минифигурку LEGO с сохранением узнаваемых черт.
-- [BMC-0062 · Подготовка к собеседованию](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0062) — Русский шаблон подготовки к собеседованию по конкретной вакансии с вопросами и репетицией ответов.
-- [BMC-0063 · Учитель по любой теме](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0063) — Промпт для изучения темы через меню базовых и специальных разделов с постепенным углублением.
 - [BMC-0064 · Оценка уровня благополучия](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0064) — Анкета для размышления о своём благополучии по нескольким критериям.
-- [BMC-0065 · 10 промптов для изучения языка](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0065) — Десять шаблонов языковой практики, включая диалоги, грамматику, письмо, карточки и отслеживание прогресса.
 - [BMC-0212 · Шесть шаблонов для контента социальных сетей](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0212) — Шесть промптов для контента соцсетей: идеи, короткий текст, переработка поста, вопросы аудитории, хэштеги и ответ на негатив.
 - [BMC-0223 · Absolute Mode](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0223) — Absolute Mode — промпт для предельно краткого и сухого общения с ИИ без эмоций и переходов.
 - [BMC-0227 · Три вопроса об архитектуре решения](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0227) — Три вопроса помогают объяснить, какую проблему решает проект, почему выбрана его архитектура и какие компромиссы приняты.
+
+## Поиск и открытые источники
+
+- [BMC-0191 · PimEyes — поиск фотографий](https://pimeyes.com/en) · поиск фотографий по лицу — PimEyes ищет фотографии с похожим лицом в открытом интернете, без заявленного охвата соцсетей и видеоплатформ.
+- [BMC-0177 · Bluetooth Device Hacking](https://github.com/fO-000/bluing/) — Bluing — набор утилит для исследования Bluetooth-устройств и их возможностей в Linux.
+- [BMC-0178 · CIGNAL OSINT — открытые источники](https://cignalosint.lovable.app/) — CIGNAL OSINT — каталог поисковых ресурсов и конструктор уточнённых запросов Google.
+- [BMC-0179 · Proton Mail for Registration](https://mail.proton.me/u/0/inbox) — Карточка Proton Mail с публичной инструкцией создания почтового адреса и настройки восстановления доступа.
+- [BMC-0180 · Reve — генерация и редактирование изображений](https://preview.reve.art/app) — Reve создаёт и редактирует изображения, позволяя работать с композицией и отдельными областями.
+- [BMC-0181 · Site Cloning Tool](https://www.devs.dev/) — Open Lovable предлагает создавать веб-интерфейсы с ИИ на основе содержимого сайтов.
+- [BMC-0182 · OSINT Repository](https://github.com/jivoi/awesome-osint) — Awesome OSINT — каталог поисковиков, архивов документов и других ресурсов для исследования открытых источников.
+- [BMC-0183 · EagleEye Social Media Search Tool](https://github.com/ThoughtfulDev/EagleEye) — EagleEye ищет профили в социальных сетях по имени и изображению.
+- [BMC-0184 · GeoSpy AI Location Detection](https://pro.geospy.ai/) — GeoSpy оценивает возможное место съёмки по содержимому изображения, отдельно от его метаданных.
+- [BMC-0186 · Local OSINT Face Recognition Searcher](https://github.com/MehmetYukselSekeroglu/eye_of_web/?utm_source=https://t.me/kostylofficial) — EyeOfWeb — проект поиска похожих лиц по изображениям с отдельным хранением сведений и результатов сравнения.
+- [BMC-0187 · Powerful Telegram OSINT Tool](https://github.com/Darksight-Analytics/tgspyder) — TGSpyder собирает сведения об участниках, сообщениях и ссылках Telegram с выгрузкой в CSV.
+- [BMC-0215 · World Monitor](https://github.com/koala73/worldmonitor) — World Monitor — информационная панель для наблюдения за мировыми событиями с разными источниками данных.
+
+## Мобильные приложения
+
+- [BMC-0159 · Mirror](https://www.mirror-hq.com/) — Mirror объединяет астрологические и личностные описания в профиль и предлагает парный обмен ответами.
 
 ## Программирование
 
@@ -181,6 +201,7 @@
 
 ## Инструменты
 
+- [BMC-0175 · Stream Tube Desktop](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) · YouTube на Rust — Stream Tube Desktop — отдельное приложение для просмотра видео с локальными подписками, историей и диагностикой воспроизведения.
 - [BMC-0161 · TARS - AI Computer Manager](https://github.com/bytedance/UI-TARS-desktop) — TARS — семейство ИИ-инструментов для управления компьютером и браузером через команды на обычном языке.
 - [BMC-0162 · YouTube and PDF Presentation Generator](https://ppt.softtooler.com/) — WorkPPT предлагает создавать презентации по теме или из файла, редактировать и выгружать их в PowerPoint или PDF.
 - [BMC-0163 · JaxCore Windows Customization Tool](https://jaxcore.app/) — JaxCore — набор модулей Rainmeter для оформления Windows с общим центром настроек.
@@ -195,7 +216,6 @@
 - [BMC-0172 · Concat — видеоредактор](https://github.com/jub0t/concat) — Concat — локальный видеоредактор с монтажной шкалой, дорожками, субтитрами и ИИ-функциями для голоса и изображения.
 - [BMC-0173 · Yoinks — загрузка видео](https://github.com/pablostanley/yoinks) — Yoinks — интерактивный загрузчик видео с выбором формата поверх yt-dlp.
 - [BMC-0174 · Mailflare](https://mailflare.co/) — Mailflare — почтовый сервис с правилами распределения писем по адресам и подготовкой черновиков с помощью ИИ.
-- [BMC-0175 · Stream Tube Desktop](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) — Stream Tube Desktop — отдельное приложение для просмотра видео с локальными подписками, историей и диагностикой воспроизведения.
 - [BMC-0176 · net-merge](https://github.com/net-merge/net-merge) — net-merge распределяет сетевые подключения между несколькими интернет-интерфейсами с настройкой приоритетов и лимитов.
 - [BMC-0214 · Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) — Real-ESRGAN увеличивает разрешение и обрабатывает изображения и видео с помощью обученных моделей.
 - [BMC-0217 · ASUS GlideX](https://www.asus.com/support/faq/1046842/) — ASUS GlideX предлагает связать компьютер и мобильное устройство для работы с экраном по Wi-Fi или USB.
@@ -205,10 +225,10 @@
 
 ## Идеи
 
+- [BMC-0197 · Аватарка с эффектом 3D — промпт](https://t.me/s/kostylofficial/5488) · промпт для аватарки — Подробный промпт для аватарки с эффектом 3D-карточки Instagram, заданными позой, рамкой, одеждой и светом.
 - [BMC-0192 · Планирование недели — промпт](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0192) — Промпт для составления недельного плана по областям жизни и задачам на каждый день с резервом времени.
 - [BMC-0194 · Промпт для проверки утверждений](https://t.me/s/neuraldvig/9865) — Промпт просит ИИ признавать нехватку данных, отделять факты от догадок и искать свежие источники.
 - [BMC-0196 · Monkeytype — тренажёр набора](https://monkeytype.com/) — Monkeytype — клавиатурный тренажёр с тестами скорости, точности, ошибок и историей результатов.
-- [BMC-0197 · Аватарка с эффектом 3D — промпт](https://t.me/s/kostylofficial/5488) — Подробный промпт для аватарки с эффектом 3D-карточки Instagram, заданными позой, рамкой, одеждой и светом.
 
 ## Другое
 

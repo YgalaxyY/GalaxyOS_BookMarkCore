@@ -14,14 +14,15 @@ function mount(host,bc,lib,opts={}){
  const form=el(view,'form','bcl-search')
  const icon=el(form,'span','bcl-glass');icon.setAttribute('aria-hidden','true')
  const field=el(form,'input','bcl-input')
- field.placeholder='Например, как проверить стиль кода Python?';field.setAttribute('aria-label','Задача или понятие')
+ field.placeholder='Название, идея или задача, например «YouTube на Rust»';field.setAttribute('aria-label','Задача или понятие')
  field.type='search';field.autocomplete='off';field.maxLength=300;field.value=opts.query||''
  const run=button(form,'Найти',()=>{mode='search';draw()},'bcl-cta')
  form.onsubmit=e=>{e.preventDefault();run.click()}
  field.oninput=()=>{mode='search';draw()}
  const chips=el(view,'div','bcl-strip')
- for(const text of ['Векторы','Проверка цитирования','Память ИИ','Собеседование','Дизайн сайта']){
-   button(chips,text,()=>{field.value=text;mode='search';draw()})
+ const collections=new Map()
+ for(const text of ['Промпты','Приложения','Сервисы','Видео','Игры','Идеи','Проекты','Учёба']){
+   collections.set(text,button(chips,text,()=>{field.value='';mode=mode===text?'search':text;more=6;draw()}))
  }
  const toolbar=el(view,'div','bcl-toolbar')
  const tabs=new Map()
@@ -40,16 +41,17 @@ function mount(host,bc,lib,opts={}){
  const health={ok:'Ссылка доступна',blocked:'Проверка ограничена',gone:'Страница не найдена',archived:'Проект в архиве',redirect:'Есть перенаправление',unavailable:'Сайт не ответил'}
  function draw(){
    meta.textContent=library.rows.length+' карточек для подбора  ·  '+library.updated+(opts.source?'  ·  '+opts.source:'')
+   for(const [key,b]of collections)b.setAttribute('aria-pressed',String(key===mode))
    for(const [key,b]of tabs)b.setAttribute('aria-pressed',String(key===mode))
    const q=field.value.trim()
    let results={items:[],route:null}
    if(mode==='search'){
      if(q)results=bc.search(library,q,{feedback})
      else results.items=bc.revisit(library,feedback)
-   }else results.items=library.rows.filter(x=>mode==='all'||feedback[x.id]?.[mode])
+   }else results.items=library.rows.filter(x=>mode==='all'||x.collections?.includes(mode)||feedback[x.id]?.[mode])
    const items=results.items
    content.replaceChildren()
-   status.textContent=items.length?(mode==='search'?(q?'Подходит для задачи':'Вернуться к материалам'):'Материалов · '+items.length):
+   status.textContent=items.length?(mode==='search'?(q?'Нашлось в коллекции':'Вернуться к находкам'):(collections.has(mode)?mode:'Материалов')+' · '+items.length):
       mode==='star'?'Здесь появятся материалы со звездой.':mode==='later'?'Нажми «На потом» у нужной карточки.':'Уверенного совпадения нет. Попробуй другое понятие или открой полный каталог.'
    const route=results.route
    if(route){
@@ -76,6 +78,8 @@ function mount(host,bc,lib,opts={}){
      const open=link(title,x.title+' ↗',x.url||x.card)
      open.onclick=()=>{change(x.id,{opened:Date.now()})}
      el(card,'p','bcl-desc',x.summary)
+     if(x.unconfirmed)el(card,'small','bcl-muted','Описание требует проверки')
+     if(x.collections?.includes('Промпты')&&x.url)link(card,'Карточка с промптом ↗',x.card)
      if(opts.related)opts.related(card,x)
      const detail=el(card,'details','bcl-about')
      el(detail,'summary','','Ограничения и проверка')
