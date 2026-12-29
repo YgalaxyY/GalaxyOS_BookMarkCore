@@ -30,7 +30,7 @@ function mount(host,bc,lib,opts={}){
  }
  const status=el(view,'div','bcl-status');status.setAttribute('role','status')
  const content=el(view,'div','bcl-content')
- const foot=el(view,'p','bcl-muted','Запрос, избранное и оценки остаются на этом устройстве. Открытие ссылки не засчитывает занятие.')
+ const foot=el(view,'p','bcl-muted',opts.privacy||'Запросы и оценки остаются в браузере. Для переноса звёзд нажми «Обмен с Obsidian».')
  function change(id,patch){
    const prev=feedback[id]||{}
    const next={...prev,...patch}

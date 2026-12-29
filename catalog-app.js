@@ -34,6 +34,14 @@ try{
  $('export-favorites')?.addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,favorites:[...favoriteIds]},null,2)],{type:'application/json'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='bookmarkcore-favorites.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);});
  $('import-favorites')?.addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>200000)throw Error('size');const data=JSON.parse(await file.text());if(data.version!==1||!Array.isArray(data.favorites)||!data.favorites.every(id=>typeof id==='string'&&/^r-[a-z0-9]+-[a-z0-9]+$/.test(id)))throw Error('format');const known=new Set(resources.map(r=>r.favoriteId));data.favorites.filter(id=>known.has(id)).forEach(id=>favoriteIds.add(id));storage.write('bookmarkcore.favorites.v1',[...favoriteIds]);nodeById.clear();lastSignature='';apply();toast('Избранное загружено');}catch{toast('Нужен файл избранного Bookmarkcore в формате JSON.');}event.target.value='';});
  apply();if(state.resource){const target=resources.find(r=>r.bmcId===state.resource||r.favoriteId===state.resource);if(target){if(!nodeById.has(target.bmcId)){reset();state.resource=target.bmcId;apply();}const card=nodeById.get(target.bmcId);if(card?.isConnected){card.classList.add('resource-highlight');card.tabIndex=-1;requestAnimationFrame(()=>{card.scrollIntoView({block:'start'});card.focus({preventScroll:true});});}}}
+ const share=node('a','','Обмен с Obsidian');share.href='find.html#favorites';share.title='Перенести звёзды из этого браузера в Obsidian и обратно';
+ $('export-favorites')?.insertAdjacentElement('afterend',share);
+ window.addEventListener('storage',event=>{
+   if(event.key!=='bookmarkcore.favorites.v1')return;
+   const next=storage.read(event.key,[]);if(!Array.isArray(next))return;
+   favoriteIds.clear();for(const id of next)if(typeof id==='string')favoriteIds.add(id);
+   nodeById.clear();lastSignature='';apply();
+ });
  window.BookmarkCatalog={resources,state,reset,apply,get count(){return resources.length;},get visibleCount(){return core.select(resources,state).length;}};
 }catch(error){$('result-count').textContent='Коллекция пока не загрузилась.';const message=$('catalog-error');message.hidden=false;message.replaceChildren(document.createTextNode('Не удалось получить сохранённые карточки. Проверь соединение и попробуй ещё раз.'));const retry=node('button','button button-secondary','Повторить загрузку');retry.type='button';retry.addEventListener('click',()=>location.reload());message.append(retry);}
 });
