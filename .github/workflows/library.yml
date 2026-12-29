@@ -1,0 +1,40 @@
+name: Refresh public reading index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 6 * * *'
+  push:
+    branches: [main]
+    paths: [collection.json, compass.js, tools/agent-index.cjs, .github/workflows/library.yml]
+permissions:
+  contents: write
+concurrency:
+  group: public-index
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    if: github.repository == 'YgalaxyY/GalaxyOS_BookMarkCore' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+      - run: node --test tests/compass.test.cjs
+      - name: Refresh from approved public cards
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            node tools/agent-index.cjs --check-links
+          else
+            node tools/agent-index.cjs
+          fi
+      - name: Publish only the reading index and availability dates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- B.md health.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Refresh public reading guide"
+          gh auth setup-git
+          git push origin HEAD:main
