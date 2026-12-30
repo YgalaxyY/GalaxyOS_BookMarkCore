@@ -119,6 +119,66 @@
       "date": "2026-12-29",
       "url": "https://github.com/AI-App/OpenDevin.OpenDevin",
       "state": "ok"
+    },
+    "BMC-0133": {
+      "date": "2026-12-30",
+      "url": "https://github.com/cjpais/Handy",
+      "state": "ok"
+    },
+    "BMC-0134": {
+      "date": "2026-12-30",
+      "url": "https://github.com/neoneye/PlanExe",
+      "state": "redirect"
+    },
+    "BMC-0137": {
+      "date": "2026-12-30",
+      "url": "https://www.scrapy.org/",
+      "state": "ok"
+    },
+    "BMC-0138": {
+      "date": "2026-12-30",
+      "url": "https://github.com/openai/symphony",
+      "state": "ok"
+    },
+    "BMC-0143": {
+      "date": "2026-12-30",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "state": "ok"
+    },
+    "BMC-0144": {
+      "date": "2026-12-30",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "state": "ok"
+    },
+    "BMC-0145": {
+      "date": "2026-12-30",
+      "url": "https://github.com/garrytan/gbrain",
+      "state": "ok"
+    },
+    "BMC-0146": {
+      "date": "2026-12-30",
+      "url": "https://github.com/unclebob/ub-mode",
+      "state": "ok"
+    },
+    "BMC-0147": {
+      "date": "2026-12-30",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "state": "ok"
+    },
+    "BMC-0148": {
+      "date": "2026-12-30",
+      "url": "https://github.com/benjitaylor/skills",
+      "state": "ok"
+    },
+    "BMC-0151": {
+      "date": "2026-12-30",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "state": "ok"
+    },
+    "BMC-0154": {
+      "date": "2026-12-30",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "state": "ok"
     }
   }
 }
