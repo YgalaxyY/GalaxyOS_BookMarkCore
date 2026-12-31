@@ -202,7 +202,7 @@
 ## Инструменты
 
 - [BMC-0175 · Stream Tube Desktop](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) · YouTube на Rust — Stream Tube Desktop — отдельное приложение для просмотра видео с локальными подписками, историей и диагностикой воспроизведения.
-- [BMC-0161 · TARS - AI Computer Manager](https://github.com/bytedance/UI-TARS-desktop) — TARS — семейство ИИ-инструментов для управления компьютером и браузером через команды на обычном языке.
+- [BMC-0161 · TARS - AI Computer Manager · архив](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0161) — TARS — семейство ИИ-инструментов для управления компьютером и браузером через команды на обычном языке.
 - [BMC-0162 · YouTube and PDF Presentation Generator](https://ppt.softtooler.com/) — WorkPPT предлагает создавать презентации по теме или из файла, редактировать и выгружать их в PowerPoint или PDF.
 - [BMC-0163 · JaxCore Windows Customization Tool](https://jaxcore.app/) — JaxCore — набор модулей Rainmeter для оформления Windows с общим центром настроек.
 - [BMC-0164 · Winslop - Clean Windows 11](https://github.com/builtbybel/Winslop) — Ссылка Winslop теперь описывает FluentTweaker — программу для отдельных настроек интерфейса, приватности и системы Windows.

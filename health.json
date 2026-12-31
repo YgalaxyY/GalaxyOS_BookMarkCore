@@ -179,6 +179,66 @@
       "date": "2026-12-30",
       "url": "https://github.com/erkamyaman/rust-anything",
       "state": "ok"
+    },
+    "BMC-0155": {
+      "date": "2026-12-31",
+      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+      "state": "ok"
+    },
+    "BMC-0157": {
+      "date": "2026-12-31",
+      "url": "https://github.com/deterministic-machines/deslop-please",
+      "state": "ok"
+    },
+    "BMC-0161": {
+      "date": "2026-12-31",
+      "url": "https://github.com/bytedance/UI-TARS-desktop",
+      "state": "gone"
+    },
+    "BMC-0164": {
+      "date": "2026-12-31",
+      "url": "https://github.com/builtbybel/Winslop",
+      "state": "redirect"
+    },
+    "BMC-0165": {
+      "date": "2026-12-31",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "state": "ok"
+    },
+    "BMC-0169": {
+      "date": "2026-12-31",
+      "url": "https://github.com/database64128/youtube-dl-wpf",
+      "state": "ok"
+    },
+    "BMC-0170": {
+      "date": "2026-12-31",
+      "url": "https://github.com/localsend/localsend",
+      "state": "ok"
+    },
+    "BMC-0171": {
+      "date": "2026-12-31",
+      "url": "https://github.com/Greedeks/GTweak/blob/main/README-ru.md",
+      "state": "ok"
+    },
+    "BMC-0172": {
+      "date": "2026-12-31",
+      "url": "https://github.com/jub0t/concat",
+      "state": "ok"
+    },
+    "BMC-0173": {
+      "date": "2026-12-31",
+      "url": "https://github.com/pablostanley/yoinks",
+      "state": "ok"
+    },
+    "BMC-0175": {
+      "date": "2026-12-31",
+      "url": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop",
+      "state": "ok"
+    },
+    "BMC-0176": {
+      "date": "2026-12-31",
+      "url": "https://github.com/net-merge/net-merge",
+      "state": "ok"
     }
   }
 }
