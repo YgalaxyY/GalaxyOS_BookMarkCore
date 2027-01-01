@@ -114,7 +114,7 @@
 - [BMC-0158 · Deft — каталог UI-навыков](https://usedeft.dev/) — Deft — каталог приёмов для разработки и проверки интерфейсов, включая доступность и работу в браузере.
 - [BMC-0208 · LLM Council](https://github.com/karpathy/llm-council) — LLM Council собирает ответы нескольких моделей, даёт им оценить варианты и формирует общий итог.
 - [BMC-0210 · OpenAI Prompt Optimizer](https://developers.openai.com/api/docs/guides/prompt-optimizer) — OpenAI Prompt Optimizer помогает перерабатывать промпт по размеченным примерам и критериям оценки.
-- [BMC-0219 · PocketPaw](https://github.com/pocketpaw/pocketpaw) — PocketPaw связывает каналы общения с выбранной ИИ-моделью или внешним провайдером.
+- [BMC-0219 · PocketPaw · архив](https://ygalaxyy.github.io/GalaxyOS_BookMarkCore/catalog.html?resource=BMC-0219) — PocketPaw связывает каналы общения с выбранной ИИ-моделью или внешним провайдером.
 
 ## Искусственный интеллект
 

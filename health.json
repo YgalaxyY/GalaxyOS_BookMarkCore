@@ -239,6 +239,66 @@
       "date": "2026-12-31",
       "url": "https://github.com/net-merge/net-merge",
       "state": "ok"
+    },
+    "BMC-0177": {
+      "date": "2027-01-01",
+      "url": "https://github.com/fO-000/bluing/",
+      "state": "ok"
+    },
+    "BMC-0182": {
+      "date": "2027-01-01",
+      "url": "https://github.com/jivoi/awesome-osint",
+      "state": "ok"
+    },
+    "BMC-0183": {
+      "date": "2027-01-01",
+      "url": "https://github.com/ThoughtfulDev/EagleEye",
+      "state": "ok"
+    },
+    "BMC-0187": {
+      "date": "2027-01-01",
+      "url": "https://github.com/Darksight-Analytics/tgspyder",
+      "state": "ok"
+    },
+    "BMC-0199": {
+      "date": "2027-01-01",
+      "url": "https://github.com/arlanrakh/talk-to-girlfriend-ai",
+      "state": "ok"
+    },
+    "BMC-0208": {
+      "date": "2027-01-01",
+      "url": "https://github.com/karpathy/llm-council",
+      "state": "ok"
+    },
+    "BMC-0214": {
+      "date": "2027-01-01",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "state": "ok"
+    },
+    "BMC-0215": {
+      "date": "2027-01-01",
+      "url": "https://github.com/koala73/worldmonitor",
+      "state": "ok"
+    },
+    "BMC-0216": {
+      "date": "2027-01-01",
+      "url": "https://habr.com/p/993674/",
+      "state": "redirect"
+    },
+    "BMC-0218": {
+      "date": "2027-01-01",
+      "url": "https://github.com/jamiepine/voicebox",
+      "state": "ok"
+    },
+    "BMC-0219": {
+      "date": "2027-01-01",
+      "url": "https://github.com/pocketpaw/pocketpaw",
+      "state": "gone"
+    },
+    "BMC-0221": {
+      "date": "2027-01-01",
+      "url": "https://github.com/mlabonne/llm-course",
+      "state": "ok"
     }
   }
 }
